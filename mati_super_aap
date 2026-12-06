@@ -1,0 +1,2056 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" data-theme="obsidian">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Matin Super App — Matin Rafik Nadaf Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           5 LIVE CSS-VARIABLE THEMES
+           ========================================================= */
+        :root, [data-theme="obsidian"] {
+            --bg-main: #09090b;
+            --bg-grad: radial-gradient(circle at top right, #291d08 0%, #0c0a09 48%, #050505 100%);
+            --header-bg: rgba(12, 10, 9, 0.88);
+            --card-bg: rgba(28, 25, 23, 0.78);
+            --card-solid: #1c1917;
+            --card-border: rgba(245, 158, 11, 0.24);
+            --input-bg: rgba(12, 10, 9, 0.88);
+            --input-border: rgba(245, 158, 11, 0.30);
+            --text-main: #fafaf9;
+            --text-muted: #a8a29e;
+            --accent-1: #f59e0b;
+            --accent-2: #d97706;
+            --accent-soft: rgba(245, 158, 11, 0.18);
+            --accent-text: #fcd34d;
+            --hero-grad: linear-gradient(135deg, #451a03 0%, #1c1917 50%, #78350f 100%);
+            --btn-text: #09090b;
+        }
+
+        [data-theme="cyber"] {
+            --bg-main: #020617;
+            --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 48%, #020617 100%);
+            --header-bg: rgba(2, 6, 23, 0.88);
+            --card-bg: rgba(30, 41, 59, 0.72);
+            --card-solid: #1e293b;
+            --card-border: rgba(99, 102, 241, 0.28);
+            --input-bg: rgba(15, 23, 42, 0.88);
+            --input-border: rgba(6, 182, 212, 0.32);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-1: #6366f1;
+            --accent-2: #06b6d4;
+            --accent-soft: rgba(99, 102, 241, 0.22);
+            --accent-text: #67e8f9;
+            --hero-grad: linear-gradient(135deg, #312e81 0%, #0f172a 55%, #164e63 100%);
+            --btn-text: #ffffff;
+        }
+
+        [data-theme="emerald"] {
+            --bg-main: #011612;
+            --bg-grad: radial-gradient(circle at top right, #064e3b 0%, #022c22 48%, #011612 100%);
+            --header-bg: rgba(2, 34, 26, 0.90);
+            --card-bg: rgba(6, 78, 59, 0.48);
+            --card-solid: #064e3b;
+            --card-border: rgba(16, 185, 129, 0.28);
+            --input-bg: rgba(2, 44, 34, 0.88);
+            --input-border: rgba(52, 211, 153, 0.30);
+            --text-main: #ecfdf5;
+            --text-muted: #6ee7b7;
+            --accent-1: #10b981;
+            --accent-2: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.22);
+            --accent-text: #6ee7b7;
+            --hero-grad: linear-gradient(135deg, #065f46 0%, #022c22 55%, #115e59 100%);
+            --btn-text: #022c22;
+        }
+
+        [data-theme="crimson"] {
+            --bg-main: #0c0206;
+            --bg-grad: radial-gradient(circle at top right, #4c0519 0%, #1f0710 48%, #0c0206 100%);
+            --header-bg: rgba(24, 5, 12, 0.90);
+            --card-bg: rgba(63, 14, 29, 0.58);
+            --card-solid: #3f0e1d;
+            --card-border: rgba(244, 63, 94, 0.28);
+            --input-bg: rgba(31, 7, 16, 0.88);
+            --input-border: rgba(251, 113, 133, 0.30);
+            --text-main: #fff1f2;
+            --text-muted: #fda4af;
+            --accent-1: #f43f5e;
+            --accent-2: #ea580c;
+            --accent-soft: rgba(244, 63, 94, 0.22);
+            --accent-text: #fda4af;
+            --hero-grad: linear-gradient(135deg, #881337 0%, #1f0710 55%, #7c2d12 100%);
+            --btn-text: #ffffff;
+        }
+
+        [data-theme="daylight"] {
+            --bg-main: #f1f5f9;
+            --bg-grad: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%);
+            --header-bg: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-solid: #ffffff;
+            --card-border: rgba(37, 99, 235, 0.18);
+            --input-bg: #f8fafc;
+            --input-border: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-1: #2563eb;
+            --accent-2: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.12);
+            --accent-text: #1d4ed8;
+            --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #0f172a 100%);
+            --btn-text: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            background-image: var(--bg-grad);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 94px;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, .font-heading { font-family: 'Poppins', sans-serif; }
+
+        .app-header, .app-nav {
+            background: var(--header-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: var(--card-border);
+        }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.35);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .solid-modal {
+            background: var(--card-solid);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+        .app-input {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .app-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .accent-btn {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: var(--btn-text);
+            font-weight: 700;
+        }
+        .accent-pill {
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            border: 1px solid var(--card-border);
+        }
+        .hero-card {
+            background: var(--hero-grad);
+            color: #ffffff;
+        }
+        .muted-text { color: var(--text-muted); }
+
+        /* Daylight mode subtle surface overrides */
+        [data-theme="daylight"] .sub-surface {
+            background-color: rgba(241, 245, 249, 0.9) !important;
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        /* Tab transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeSlide 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-panel.active { display: block; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Memory Match 3D Flip */
+        .mem-card { perspective: 900px; cursor: pointer; }
+        .mem-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .mem-card.flipped .mem-inner,
+        .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+        .mem-face {
+            position: absolute; inset: 0;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .mem-back { transform: rotateY(180deg); }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- =========================================================
+         STICKY TOP HEADER: MATIN RAFIK NADAF + DOWNLOAD + TOOLS
+         ========================================================= -->
+    <header class="app-header sticky top-0 z-40 border-b">
+        <div class="max-w-[520px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Owner Branding (Clickable for Info/Backup) -->
+            <button onclick="openInfoModal()" class="flex items-center gap-2.5 text-left group min-w-0">
+                <div class="accent-btn w-10 h-10 rounded-2xl flex items-center justify-center font-heading font-extrabold text-sm shadow-lg shrink-0 group-active:scale-95 transition">
+                    MN
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Matin Super App</h1>
+                        <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded accent-pill shrink-0">PRO</span>
+                    </div>
+                    <p class="text-[11px] font-semibold truncate" style="color: var(--accent-text);">by Matin Rafik Nadaf</p>
+                </div>
+            </button>
+
+            <!-- Action Buttons: Download App, Theme, Sound, Calc -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="downloadFullApp()" class="accent-btn px-2.5 py-2 rounded-xl text-xs flex items-center gap-1 shadow-md active:scale-95 transition" title="App Download Karein (Offline HTML)">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span class="font-extrabold">Download</span>
+                </button>
+                <button onclick="toggleThemeBar()" class="p-2 rounded-xl glass-card active:scale-90 transition" title="5 Themes Badlein" aria-label="Themes">
+                    <span class="text-sm leading-none">🎨</span>
+                </button>
+                <button onclick="toggleSound()" id="sound-btn" class="p-2 rounded-xl glass-card active:scale-90 transition" title="Sound On/Off" aria-label="Sound">
+                    <span id="sound-emoji" class="text-sm leading-none">🔊</span>
+                </button>
+                <button onclick="openCalcModal()" class="p-2 rounded-xl glass-card active:scale-90 transition" title="Quick Calculator" aria-label="Calculator">
+                    <span class="text-sm leading-none">🧮</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable 5-Theme Pill Bar -->
+        <div id="theme-pill-bar" class="hidden border-t" style="border-color: var(--card-border);">
+            <div class="max-w-[520px] mx-auto px-3.5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-[10px] font-bold uppercase tracking-wider muted-text shrink-0">Theme:</span>
+                <button onclick="applyTheme('obsidian')" id="tpill-obsidian" class="tpill px-3 py-1.5 rounded-full text-xs font-bold border border-amber-500/40 bg-stone-900 text-amber-400 shrink-0">👑 Royal Obsidian</button>
+                <button onclick="applyTheme('cyber')" id="tpill-cyber" class="tpill px-3 py-1.5 rounded-full text-xs font-bold border border-indigo-500/40 bg-slate-900 text-cyan-300 shrink-0">⚡ Cyber Neon</button>
+                <button onclick="applyTheme('emerald')" id="tpill-emerald" class="tpill px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/40 bg-emerald-950 text-emerald-300 shrink-0">🌿 Emerald Forest</button>
+                <button onclick="applyTheme('crimson')" id="tpill-crimson" class="tpill px-3 py-1.5 rounded-full text-xs font-bold border border-rose-500/40 bg-rose-950 text-rose-300 shrink-0">🔥 Sunset Crimson</button>
+                <button onclick="applyTheme('daylight')" id="tpill-daylight" class="tpill px-3 py-1.5 rounded-full text-xs font-bold border border-blue-400/50 bg-white text-blue-700 shrink-0">☀️ Daylight Clean</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION
+         ========================================================= -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+        <div class="solid-modal px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+            <span id="toast-icon" class="text-base">✅</span>
+            <span id="toast-msg" class="leading-snug">Ready!</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         APP INFO & OWNER CARD MODAL
+         ========================================================= -->
+    <div id="info-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="solid-modal rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="accent-btn w-12 h-12 rounded-2xl flex items-center justify-center font-heading font-extrabold text-base shadow-lg">MN</div>
+                    <div>
+                        <h3 class="text-base font-extrabold">Matin Rafik Nadaf</h3>
+                        <p class="text-xs muted-text">Personal Super App Owner</p>
+                    </div>
+                </div>
+                <button onclick="closeInfoModal()" class="p-2 rounded-xl sub-surface bg-black/20 text-xs font-bold">✕</button>
+            </div>
+            <p class="text-xs muted-text leading-relaxed">
+                Yeh aapka apna <strong>All-in-One Offline & Online Super App</strong> hai. Aapka saara data (Bills, Khata, Diary, To-Do, Quiz High Score) aapke phone ke browser mein safe rehta hai.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="downloadFullApp(); closeInfoModal();" class="accent-btn py-3 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md">
+                    <span>⬇️</span><span>Download App</span>
+                </button>
+                <button onclick="exportDataBackup()" class="py-3 px-3 rounded-2xl text-xs font-bold glass-card flex items-center justify-center gap-1.5">
+                    <span>💾</span><span>Data Backup</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         QUICK CALCULATOR MODAL
+         ========================================================= -->
+    <div id="calc-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="solid-modal rounded-3xl max-w-xs w-full p-5 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-text);">🧮 Quick Calculator</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="copyCalcResult()" class="px-2.5 py-1 rounded-lg accent-pill text-[11px] font-bold">Copy</button>
+                    <button onclick="closeCalcModal()" class="p-1.5 rounded-lg sub-surface bg-black/25 text-xs font-bold">✕</button>
+                </div>
+            </div>
+            <div class="sub-surface bg-black/40 p-3.5 rounded-2xl border border-white/10 text-right">
+                <p id="calc-hist" class="text-[11px] muted-text h-4 truncate"></p>
+                <p id="calc-disp" class="text-2xl font-extrabold tracking-wide overflow-x-auto">0</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-sm font-extrabold">
+                <button onclick="calcClear()" class="py-3 rounded-xl bg-rose-500/20 text-rose-400 active:scale-95">C</button>
+                <button onclick="calcBack()" class="py-3 rounded-xl sub-surface bg-black/25 text-amber-400 active:scale-95">⌫</button>
+                <button onclick="calcIn('%')" class="py-3 rounded-xl sub-surface bg-black/25 active:scale-95">%</button>
+                <button onclick="calcIn('/')" class="py-3 rounded-xl accent-pill active:scale-95">÷</button>
+
+                <button onclick="calcIn('7')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">7</button>
+                <button onclick="calcIn('8')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">8</button>
+                <button onclick="calcIn('9')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">9</button>
+                <button onclick="calcIn('*')" class="py-3 rounded-xl accent-pill active:scale-95">×</button>
+
+                <button onclick="calcIn('4')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">4</button>
+                <button onclick="calcIn('5')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">5</button>
+                <button onclick="calcIn('6')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">6</button>
+                <button onclick="calcIn('-')" class="py-3 rounded-xl accent-pill active:scale-95">−</button>
+
+                <button onclick="calcIn('1')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">1</button>
+                <button onclick="calcIn('2')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">2</button>
+                <button onclick="calcIn('3')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">3</button>
+                <button onclick="calcIn('+')" class="py-3 rounded-xl accent-pill active:scale-95">+</button>
+
+                <button onclick="calcIn('00')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">00</button>
+                <button onclick="calcIn('0')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">0</button>
+                <button onclick="calcIn('.')" class="py-3 rounded-xl sub-surface bg-black/20 active:scale-95">.</button>
+                <button onclick="calcEq()" class="py-3 rounded-xl accent-btn shadow-md active:scale-95">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CUSTOM CONFIRMATION MODAL
+         ========================================================= -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="solid-modal rounded-3xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
+            <h3 id="confirm-title" class="text-base font-extrabold">Kya aap sure hain?</h3>
+            <p id="confirm-desc" class="text-xs muted-text">Yeh data delete ho jayega.</p>
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirm()" class="flex-1 py-2.5 rounded-xl sub-surface bg-black/25 text-xs font-bold">Nahi</button>
+                <button id="confirm-yes" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Haan, Karein</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN CONTENT AREA (MAX-WIDTH 520px MOBILE-FIRST)
+         ========================================================= -->
+    <main class="max-w-[520px] mx-auto px-3.5 pt-4 space-y-4">
+
+        <!-- =====================================================
+             TAB 1: BILL PRO (HISAB-KITAB & INVOICE)
+             ===================================================== -->
+        <section id="panel-bill" class="tab-panel active space-y-4">
+            <!-- Sub-Tab Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 glass-card rounded-2xl">
+                <button id="bsub-create" onclick="switchBillSub('create')" class="py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition">
+                    🧾 Naya Bill Banayein
+                </button>
+                <button id="bsub-history" onclick="switchBillSub('history')" class="py-2 rounded-xl text-xs font-bold muted-text transition">
+                    📂 Purane Bills (<span id="bill-hist-count">0</span>)
+                </button>
+            </div>
+
+            <!-- CREATE INVOICE VIEW -->
+            <div id="bill-create-box" class="space-y-4">
+                <!-- Shop / Owner Card -->
+                <div class="glass-card rounded-3xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--accent-text);">🏪 Dukaan / Owner Details</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full accent-pill font-bold">Auto-Saved</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="bill-shop-name" oninput="saveShopInfo()" value="Matin Rafik Nadaf" placeholder="Dukaan / Owner Name" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold">
+                        <input type="tel" id="bill-shop-phone" oninput="saveShopInfo()" placeholder="Aapka Mobile No. (Optional)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <!-- Customer & Item Entry Card -->
+                <div class="glass-card rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-sm font-extrabold">Customer & Saaman</h2>
+                            <p id="bill-no-label" class="text-[11px] font-bold" style="color: var(--accent-text);">Invoice #MN-101</p>
+                        </div>
+                        <button onclick="resetCurrentBill()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold active:scale-95">
+                            Naya Reset
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="bill-cust-name" oninput="renderReceipt()" placeholder="Customer ka Naam *" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+                        <input type="date" id="bill-date" onchange="renderReceipt()" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs">
+                    </div>
+
+                    <!-- Add Item Box -->
+                    <div class="sub-surface bg-black/25 p-3.5 rounded-2xl border border-white/10 space-y-2.5">
+                        <p class="text-xs font-extrabold" style="color: var(--accent-text);">+ Saaman / Kaam Jodein</p>
+                        <input type="text" id="item-name" placeholder="Item ka naam (Jaise: Mobile Cover, Service)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] muted-text mb-1">Matra (Qty)</label>
+                                <input type="number" id="item-qty" value="1" min="0.1" step="any" class="app-input w-full px-3 py-2 rounded-xl text-xs font-extrabold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] muted-text mb-1">Rate (₹)</label>
+                                <input type="number" id="item-rate" placeholder="0" min="0" step="any" class="app-input w-full px-3 py-2 rounded-xl text-xs font-extrabold">
+                            </div>
+                        </div>
+                        <button onclick="addBillItem()" class="accent-btn w-full py-3 rounded-xl text-xs shadow-md active:scale-95 transition">
+                            + Bill Mein Jodein
+                        </button>
+                    </div>
+
+                    <!-- Discount & GST -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="sub-surface bg-black/20 p-2.5 rounded-2xl border border-white/10">
+                            <label class="block text-[10px] font-bold muted-text mb-1">Discount / Chhoot (₹)</label>
+                            <input type="number" id="bill-disc" value="0" min="0" oninput="renderReceipt()" class="app-input w-full px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-emerald-400">
+                        </div>
+                        <div class="sub-surface bg-black/20 p-2.5 rounded-2xl border border-white/10">
+                            <label class="block text-[10px] font-bold muted-text mb-1">GST (%)</label>
+                            <input type="number" id="bill-gst" value="0" min="0" max="50" oninput="renderReceipt()" class="app-input w-full px-2.5 py-1.5 rounded-lg text-xs font-extrabold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE RECEIPT PREVIEW CARD -->
+                <div class="glass-card rounded-3xl p-4 border-2 border-dashed space-y-3" style="border-color: var(--accent-1);">
+                    <div class="text-center border-b pb-2.5" style="border-color: var(--card-border);">
+                        <p id="rec-shop" class="text-sm font-extrabold uppercase tracking-wide">MATIN RAFIK NADAF</p>
+                        <p id="rec-phone" class="text-[11px] muted-text hidden"></p>
+                        <div class="flex justify-between text-[11px] muted-text mt-2 pt-2 border-t" style="border-color: var(--card-border);">
+                            <span id="rec-inv">Bill #MN-101</span>
+                            <span id="rec-date"></span>
+                        </div>
+                        <p id="rec-cust" class="text-xs font-bold text-left mt-1.5" style="color: var(--accent-text);">Customer: Grahak</p>
+                    </div>
+
+                    <!-- Items List -->
+                    <div id="rec-items" class="space-y-2 max-h-56 overflow-y-auto">
+                        <p class="text-center text-xs muted-text py-4">Abhi koi saaman nahi joda gaya hai.</p>
+                    </div>
+
+                    <!-- Calculation Summary -->
+                    <div class="border-t pt-2.5 space-y-1 text-xs" style="border-color: var(--card-border);">
+                        <div class="flex justify-between muted-text">
+                            <span>Subtotal:</span>
+                            <span id="rec-sub">₹0</span>
+                        </div>
+                        <div id="rec-disc-line" class="hidden justify-between text-emerald-400 font-semibold">
+                            <span>Discount (Chhoot):</span>
+                            <span id="rec-disc-val">-₹0</span>
+                        </div>
+                        <div id="rec-gst-line" class="hidden justify-between text-amber-400 font-semibold">
+                            <span id="rec-gst-lbl">GST (0%):</span>
+                            <span id="rec-gst-val">+₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t" style="border-color: var(--card-border);">
+                            <span class="text-sm font-extrabold">KUL TOTAL:</span>
+                            <span id="rec-grand" class="text-xl font-extrabold text-emerald-400">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Receipt Actions -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <button onclick="saveBillHistory()" class="py-2.5 px-2 rounded-2xl accent-pill text-xs font-extrabold flex flex-col items-center gap-1 active:scale-95 transition">
+                            <span>💾</span><span>Save Bill</span>
+                        </button>
+                        <button onclick="copyReceipt()" class="py-2.5 px-2 rounded-2xl sub-surface bg-black/25 text-xs font-extrabold flex flex-col items-center gap-1 active:scale-95 transition">
+                            <span>📋</span><span>Copy Bill</span>
+                        </button>
+                        <button onclick="shareReceiptWhatsApp()" class="py-2.5 px-2 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold flex flex-col items-center gap-1 shadow-md active:scale-95 transition">
+                            <span>📲</span><span>WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAVED BILLS HISTORY VIEW -->
+            <div id="bill-history-box" class="hidden space-y-3">
+                <div id="saved-bills-container" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: KHATA PRO (KAMAI & KHARCHA TRACKER)
+             ===================================================== -->
+        <section id="panel-khata" class="tab-panel space-y-4">
+            <!-- Summary Hero Card -->
+            <div class="hero-card rounded-3xl p-5 shadow-xl space-y-3.5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider opacity-80">Kul Bachat (Net Balance)</p>
+                        <h2 id="khata-bal" class="text-3xl font-extrabold mt-0.5">₹0</h2>
+                    </div>
+                    <button onclick="shareKhataWhatsApp()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+                        <span>📲</span><span>Report Share</span>
+                    </button>
+                </div>
+
+                <!-- Income vs Expense Ratio Bar -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[11px] font-bold">
+                        <span class="text-emerald-300">Kamai: <span id="khata-inc-pct">0%</span></span>
+                        <span class="text-rose-300">Kharcha: <span id="khata-exp-pct">0%</span></span>
+                    </div>
+                    <div class="w-full h-2.5 bg-black/40 rounded-full overflow-hidden flex">
+                        <div id="khata-bar-inc" class="bg-emerald-400 h-full transition-all duration-500" style="width: 50%"></div>
+                        <div id="khata-bar-exp" class="bg-rose-400 h-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-black/25 p-3 rounded-2xl border border-white/10">
+                        <p class="text-[11px] text-emerald-300 font-bold">↓ Kul Kamai (+)</p>
+                        <p id="khata-inc-total" class="text-base font-extrabold mt-0.5">₹0</p>
+                    </div>
+                    <div class="bg-black/25 p-3 rounded-2xl border border-white/10">
+                        <p class="text-[11px] text-rose-300 font-bold">↑ Kul Kharcha (-)</p>
+                        <p id="khata-exp-total" class="text-base font-extrabold mt-0.5">₹0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Transaction Form -->
+            <div class="glass-card rounded-3xl p-4 space-y-3">
+                <h3 class="text-sm font-extrabold">Naya Hisab Likhein</h3>
+                <div class="grid grid-cols-2 gap-2 p-1 sub-surface bg-black/30 rounded-2xl">
+                    <button id="ktype-inc" onclick="setKhataType('income')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow transition">
+                        + Kamai (Aaya)
+                    </button>
+                    <button id="ktype-exp" onclick="setKhataType('expense')" class="py-2 rounded-xl text-xs font-bold muted-text transition">
+                        - Kharcha (Gaya)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] muted-text mb-1">Rakam (₹) *</label>
+                        <input type="number" id="khata-amt" placeholder="0" min="1" step="any" class="app-input w-full px-3 py-2.5 rounded-xl text-xs font-extrabold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] muted-text mb-1">Category</label>
+                        <select id="khata-cat" class="app-input w-full px-3 py-2.5 rounded-xl text-xs font-bold">
+                            <option value="Dukaan / Kaam">💼 Dukaan / Kaam</option>
+                            <option value="Ghar">🏠 Ghar</option>
+                            <option value="Petrol / Safar">⛽ Petrol / Safar</option>
+                            <option value="Mobile / Tech">📱 Mobile / Tech</option>
+                            <option value="Khana">🍲 Khana</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <input type="text" id="khata-note" placeholder="Note (Jaise: Bikri, Chai)" class="app-input col-span-2 px-3.5 py-2.5 rounded-xl text-xs">
+                    <input type="date" id="khata-date" class="app-input px-2.5 py-2.5 rounded-xl text-[11px]">
+                </div>
+
+                <button onclick="addKhata()" class="accent-btn w-full py-3 rounded-xl text-xs shadow-md active:scale-95 transition">
+                    + Khata Mein Save Karein
+                </button>
+            </div>
+
+            <!-- Filter & Search List -->
+            <div class="glass-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex gap-1.5">
+                        <button onclick="setKhataFilter('all')" id="kfilt-all" class="kfilt-btn px-3 py-1 rounded-lg text-xs font-extrabold accent-btn">All</button>
+                        <button onclick="setKhataFilter('income')" id="kfilt-income" class="kfilt-btn px-3 py-1 rounded-lg text-xs font-bold sub-surface bg-black/20">Kamai</button>
+                        <button onclick="setKhataFilter('expense')" id="kfilt-expense" class="kfilt-btn px-3 py-1 rounded-lg text-xs font-bold sub-surface bg-black/20">Kharcha</button>
+                    </div>
+                    <button onclick="clearKhataAll()" class="text-[11px] font-bold text-rose-400">Sab Saaf</button>
+                </div>
+
+                <input type="text" id="khata-search" oninput="renderKhata()" placeholder="🔍 Note ya category khojein..." class="app-input w-full px-3.5 py-2 rounded-xl text-xs">
+                <div id="khata-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: DIARY & TO-DO VAULT
+             ===================================================== -->
+        <section id="panel-diary" class="tab-panel space-y-4">
+            <div class="grid grid-cols-2 gap-2 p-1.5 glass-card rounded-2xl">
+                <button id="dsub-notes" onclick="switchDiarySub('notes')" class="py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition">
+                    📔 Meri Diary / Shayari
+                </button>
+                <button id="dsub-todo" onclick="switchDiarySub('todo')" class="py-2 rounded-xl text-xs font-bold muted-text transition">
+                    ✅ Kaam Ki List (<span id="todo-left-cnt">0</span>)
+                </button>
+            </div>
+
+            <!-- DIARY / SHAYARI VIEW -->
+            <div id="diary-notes-box" class="space-y-4">
+                <div class="glass-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 id="diary-form-title" class="text-sm font-extrabold" style="color: var(--accent-text);">✍️ Naya Note / Shayari Likhein</h2>
+                        <button id="diary-cancel-edit" onclick="resetDiaryForm()" class="hidden text-xs px-2.5 py-1 rounded-lg sub-surface bg-black/25">Cancel</button>
+                    </div>
+                    <input type="hidden" id="diary-edit-id">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" id="diary-title" placeholder="Title / Vishay" class="app-input col-span-2 px-3.5 py-2.5 rounded-xl text-xs font-bold">
+                        <select id="diary-tag" class="app-input px-2.5 py-2.5 rounded-xl text-xs font-bold">
+                            <option value="Zaroori">📌 Zaroori</option>
+                            <option value="Shayari">✍️ Shayari</option>
+                            <option value="Idea">💡 Idea</option>
+                            <option value="Kaam">💼 Kaam</option>
+                        </select>
+                    </div>
+                    <textarea id="diary-body" rows="3" placeholder="Apni baat, list ya shayari yahan likhein..." class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs leading-relaxed"></textarea>
+                    <button onclick="saveDiaryNote()" class="accent-btn w-full py-3 rounded-xl text-xs shadow-md active:scale-95 transition">
+                        💾 Diary Mein Save Karein
+                    </button>
+                </div>
+
+                <input type="text" id="diary-search" oninput="renderDiary()" placeholder="🔍 Diary mein khojein..." class="app-input w-full px-4 py-2.5 rounded-2xl text-xs">
+                <div id="diary-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- TO-DO LIST VIEW -->
+            <div id="diary-todo-box" class="hidden space-y-4">
+                <div class="glass-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-extrabold">Aaj Ke Kaam</h2>
+                        <div class="flex items-center gap-2">
+                            <span id="todo-stat-lbl" class="text-xs font-bold muted-text">0/0</span>
+                            <button onclick="clearDoneTodos()" class="text-[11px] font-bold text-rose-400">Clear Done</button>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 sub-surface bg-black/30 rounded-full overflow-hidden">
+                        <div id="todo-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--accent-1);"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="todo-inp" placeholder="Naya kaam likhein..." class="app-input flex-1 px-3.5 py-2.5 rounded-xl text-xs">
+                        <select id="todo-prio" class="app-input px-2.5 py-2.5 rounded-xl text-xs font-bold">
+                            <option value="high">🔴 High</option>
+                            <option value="normal" selected>🟡 Normal</option>
+                        </select>
+                        <button onclick="addTodo()" class="accent-btn px-4 py-2.5 rounded-xl text-sm active:scale-95">+</button>
+                    </div>
+                </div>
+                <div id="todo-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: GK QUIZ PRO (28 QUESTIONS + 15s TIMER)
+             ===================================================== -->
+        <section id="panel-quiz" class="tab-panel space-y-4">
+            <!-- Category & High Score Bar -->
+            <div class="glass-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold" style="color: var(--accent-text);">🏆 Best Score: <span id="quiz-best">0</span></span>
+                    <button onclick="startQuiz()" class="text-xs font-bold px-2.5 py-1 rounded-lg accent-pill">🔄 Restart</button>
+                </div>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <button onclick="setQuizCat('All')" id="qcat-All" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-extrabold accent-btn shrink-0">🌟 All Mix (28)</button>
+                    <button onclick="setQuizCat('Bharat')" id="qcat-Bharat" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold sub-surface bg-black/20 shrink-0">🇮🇳 Bharat & Samvidhan</button>
+                    <button onclick="setQuizCat('Vigyan')" id="qcat-Vigyan" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold sub-surface bg-black/20 shrink-0">🔬 Vigyan & Tech</button>
+                    <button onclick="setQuizCat('Itihas')" id="qcat-Itihas" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold sub-surface bg-black/20 shrink-0">🏛️ Itihas & Bhugol</button>
+                </div>
+            </div>
+
+            <!-- Quiz Question Card -->
+            <div id="quiz-play-card" class="glass-card rounded-3xl p-4 space-y-3.5">
+                <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--card-border);">
+                    <div>
+                        <p id="quiz-prog" class="text-xs font-bold muted-text">Sawal 1 / 28</p>
+                        <p id="quiz-streak" class="text-[11px] font-extrabold text-amber-400">🔥 Streak: 0</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-timer" class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-extrabold">⏱️ 15s</span>
+                        <span class="px-3 py-1 rounded-xl accent-pill text-xs font-extrabold">Score: <span id="quiz-score">0</span></span>
+                    </div>
+                </div>
+
+                <!-- Visual Timer Progress -->
+                <div class="w-full h-1.5 sub-surface bg-black/30 rounded-full overflow-hidden">
+                    <div id="quiz-time-bar" class="h-full bg-rose-500 transition-all duration-1000 linear" style="width: 100%"></div>
+                </div>
+
+                <div class="sub-surface bg-black/25 p-4 rounded-2xl border border-white/10">
+                    <span id="quiz-tag" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md accent-pill mb-1.5">Bharat GK</span>
+                    <h3 id="quiz-q" class="text-sm sm:text-base font-extrabold leading-snug">Loading...</h3>
+                </div>
+
+                <div id="quiz-opts" class="space-y-2"></div>
+
+                <div id="quiz-exp" class="hidden p-3 rounded-2xl text-xs leading-relaxed border"></div>
+
+                <button id="quiz-next" onclick="nextQuizQuestion()" class="hidden accent-btn w-full py-3 rounded-2xl text-xs shadow-md active:scale-95 transition">
+                    Agla Sawal →
+                </button>
+            </div>
+
+            <!-- Final Quiz Result Card -->
+            <div id="quiz-end-card" class="hidden glass-card rounded-3xl p-6 text-center space-y-4">
+                <div class="text-5xl">🏆</div>
+                <div>
+                    <span id="quiz-rank" class="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full accent-pill">CHAMPION</span>
+                    <h3 class="text-xl font-extrabold mt-2">Shabaash Matin Bhai!</h3>
+                    <p id="quiz-end-msg" class="text-xs muted-text mt-1"></p>
+                </div>
+                <div class="sub-surface bg-black/25 p-4 rounded-2xl max-w-[220px] mx-auto">
+                    <p class="text-[11px] muted-text">Final Score</p>
+                    <p id="quiz-end-score" class="text-3xl font-extrabold mt-0.5" style="color: var(--accent-text);">0 / 28</p>
+                </div>
+                <button onclick="startQuiz()" class="accent-btn w-full py-3.5 rounded-2xl text-xs shadow-lg active:scale-95 transition">
+                    🔄 Phir Se Khelein
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: GAME ZONE (ZERO-KATA MINIMAX + MEMORY MATCH)
+             ===================================================== -->
+        <section id="panel-game" class="tab-panel space-y-4">
+            <div class="grid grid-cols-2 gap-2 p-1.5 glass-card rounded-2xl">
+                <button id="gsub-ttt" onclick="switchGameSub('ttt')" class="py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition">
+                    ❌⭕ Zero-Kata Pro
+                </button>
+                <button id="gsub-mem" onclick="switchGameSub('mem')" class="py-2 rounded-xl text-xs font-bold muted-text transition">
+                    🃏 Memory Match
+                </button>
+            </div>
+
+            <!-- GAME 1: ZERO-KATA (TIC-TAC-TOE) -->
+            <div id="game-ttt-box" class="glass-card rounded-3xl p-4 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm font-extrabold">Zero-Kata (X - O)</h2>
+                    <select id="ttt-mode" onchange="resetTTT(true)" class="app-input px-2.5 py-1.5 rounded-xl text-xs font-bold">
+                        <option value="hard">🤖 Computer (Hard)</option>
+                        <option value="easy">🤖 Computer (Easy)</option>
+                        <option value="2p">👥 2 Players (Dost)</option>
+                    </select>
+                </div>
+
+                <!-- Scoreboard -->
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-emerald-500/15 p-2.5 rounded-2xl border border-emerald-500/25">
+                        <p id="ttt-lx" class="text-[10px] font-bold text-emerald-400">Jeet (X)</p>
+                        <p id="ttt-sx" class="text-lg font-extrabold">0</p>
+                    </div>
+                    <div class="sub-surface bg-black/25 p-2.5 rounded-2xl border border-white/10">
+                        <p class="text-[10px] font-bold muted-text">Draw</p>
+                        <p id="ttt-sd" class="text-lg font-extrabold">0</p>
+                    </div>
+                    <div class="bg-rose-500/15 p-2.5 rounded-2xl border border-rose-500/25">
+                        <p id="ttt-lo" class="text-[10px] font-bold text-rose-400">Haar (O)</p>
+                        <p id="ttt-so" class="text-lg font-extrabold">0</p>
+                    </div>
+                </div>
+
+                <div id="ttt-status" class="text-center py-2 px-3 rounded-xl accent-btn text-xs shadow-sm">
+                    Aapki Baari (X)
+                </div>
+
+                <!-- 3x3 Board -->
+                <div class="grid grid-cols-3 gap-2.5 max-w-[280px] mx-auto aspect-square p-2.5 sub-surface bg-black/35 rounded-3xl border border-white/10">
+                    <button onclick="tapTTT(0)" id="tc-0" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(1)" id="tc-1" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(2)" id="tc-2" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(3)" id="tc-3" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(4)" id="tc-4" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(5)" id="tc-5" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(6)" id="tc-6" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(7)" id="tc-7" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                    <button onclick="tapTTT(8)" id="tc-8" class="sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition"></button>
+                </div>
+
+                <button onclick="resetTTT(false)" class="w-full py-2.5 rounded-2xl sub-surface bg-black/25 text-xs font-extrabold active:scale-95 transition">
+                    🔄 Naya Round Khelein
+                </button>
+            </div>
+
+            <!-- GAME 2: MEMORY CARD MATCH -->
+            <div id="game-mem-box" class="hidden glass-card rounded-3xl p-4 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-extrabold">Memory Card Match</h2>
+                        <p class="text-[11px] muted-text">Ek jaise 2 emoji milayein!</p>
+                    </div>
+                    <button onclick="initMemory()" class="px-3 py-1.5 rounded-xl accent-pill text-xs font-extrabold active:scale-95">
+                        🔄 Restart
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="sub-surface bg-black/25 p-2 rounded-2xl">
+                        <p class="text-[10px] muted-text font-bold">Moves</p>
+                        <p id="mem-moves" class="text-base font-extrabold" style="color: var(--accent-text);">0</p>
+                    </div>
+                    <div class="sub-surface bg-black/25 p-2 rounded-2xl">
+                        <p class="text-[10px] muted-text font-bold">Time</p>
+                        <p id="mem-time" class="text-base font-extrabold">0s</p>
+                    </div>
+                    <div class="sub-surface bg-black/25 p-2 rounded-2xl">
+                        <p class="text-[10px] muted-text font-bold">Best</p>
+                        <p id="mem-best" class="text-base font-extrabold text-emerald-400">--</p>
+                    </div>
+                </div>
+
+                <div id="mem-win-banner" class="hidden p-3 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-center text-xs font-extrabold text-emerald-300"></div>
+
+                <div id="mem-board" class="grid grid-cols-4 gap-2.5 max-w-[300px] mx-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         BOTTOM NAVIGATION BAR (5 PRO TABS)
+         ========================================================= -->
+    <nav class="app-nav fixed bottom-0 left-0 right-0 z-40 border-t">
+        <div class="max-w-[520px] mx-auto grid grid-cols-5 py-1.5 px-1.5 gap-1">
+            <button onclick="switchMainTab('bill')" id="nav-bill" class="nav-btn accent-pill flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <span class="text-base leading-none mb-0.5">🧾</span>
+                <span class="text-[10px] font-extrabold">Bill Pro</span>
+            </button>
+            <button onclick="switchMainTab('khata')" id="nav-khata" class="nav-btn muted-text flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <span class="text-base leading-none mb-0.5">💰</span>
+                <span class="text-[10px] font-bold">Khata</span>
+            </button>
+            <button onclick="switchMainTab('diary')" id="nav-diary" class="nav-btn muted-text flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <span class="text-base leading-none mb-0.5">📔</span>
+                <span class="text-[10px] font-bold">Diary</span>
+            </button>
+            <button onclick="switchMainTab('quiz')" id="nav-quiz" class="nav-btn muted-text flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <span class="text-base leading-none mb-0.5">🧠</span>
+                <span class="text-[10px] font-bold">GK Quiz</span>
+            </button>
+            <button onclick="switchMainTab('game')" id="nav-game" class="nav-btn muted-text flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <span class="text-base leading-none mb-0.5">🎮</span>
+                <span class="text-[10px] font-bold">Games</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         COMPLETE APPLICATION ENGINE (VANILLA JS)
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. DIRECT APP DOWNLOAD (OFFLINE SINGLE HTML FILE)
+        // ---------------------------------------------------------
+        function downloadFullApp() {
+            try {
+                playFx('win');
+                // Capture complete self-contained HTML source
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Matin_Rafik_Nadaf_Super_App.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast('Matin_Rafik_Nadaf_Super_App.html download ho raha hai! Offline bhi chalega.', '⬇️');
+            } catch (err) {
+                showToast('Download mein samasya aayi, dobara try karein.', '⚠️');
+            }
+        }
+
+        function exportDataBackup() {
+            const backup = {
+                owner: 'Matin Rafik Nadaf',
+                exportedAt: new Date().toISOString(),
+                bills: JSON.parse(localStorage.getItem('mn_bills') || '[]'),
+                khata: JSON.parse(localStorage.getItem('mn_khata') || '[]'),
+                diary: JSON.parse(localStorage.getItem('mn_diary') || '[]'),
+                todos: JSON.parse(localStorage.getItem('mn_todos') || '[]')
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Matin_SuperApp_Data_Backup.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Data backup JSON file save ho gayi!', '💾');
+        }
+
+        // ---------------------------------------------------------
+        // 2. WEB AUDIO API SOUND EFFECTS ENGINE
+        // ---------------------------------------------------------
+        let soundOn = JSON.parse(localStorage.getItem('mn_sound') ?? 'true');
+        let audioCtx = null;
+
+        function playFx(type = 'tap') {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'tap') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now); osc.stop(now + 0.06);
+                } else if (type === 'coin') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(780, now);
+                    osc.frequency.setValueAtTime(1040, now + 0.07);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now); osc.stop(now + 0.18);
+                } else if (type === 'buzz') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now); osc.stop(now + 0.18);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523, now);
+                    osc.frequency.setValueAtTime(659, now + 0.09);
+                    osc.frequency.setValueAtTime(784, now + 0.18);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now); osc.stop(now + 0.32);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            localStorage.setItem('mn_sound', JSON.stringify(soundOn));
+            document.getElementById('sound-emoji').textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) playFx('coin');
+            showToast(soundOn ? 'Sound On kar diya gaya' : 'Sound Mute kar diya gaya', soundOn ? '🔊' : '🔇');
+        }
+
+        // ---------------------------------------------------------
+        // 3. 5-THEME LIVE SWITCHER
+        // ---------------------------------------------------------
+        const themeLabels = {
+            obsidian: 'Royal Obsidian (Shahi Gold)',
+            cyber: 'Cyber Neon (Indigo & Cyan)',
+            emerald: 'Emerald Forest (Mint Green)',
+            crimson: 'Sunset Crimson (Ruby Red)',
+            daylight: 'Daylight Clean (Light Mode)'
+        };
+
+        function toggleThemeBar() {
+            playFx('tap');
+            document.getElementById('theme-pill-bar').classList.toggle('hidden');
+        }
+
+        function applyTheme(id, silent = false) {
+            document.documentElement.setAttribute('data-theme', id);
+            localStorage.setItem('mn_theme', id);
+            document.querySelectorAll('.tpill').forEach(p => p.classList.remove('ring-2', 'ring-white'));
+            const activePill = document.getElementById('tpill-' + id);
+            if (activePill) activePill.classList.add('ring-2', 'ring-white');
+            if (!silent) {
+                playFx('coin');
+                showToast(`Theme: ${themeLabels[id]}`, '🎨');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 4. TOAST, MODALS & UTILITIES
+        // ---------------------------------------------------------
+        let toastTimeout;
+        function showToast(msg, icon = '✅') {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            el.classList.remove('opacity-0', '-translate-y-4');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                el.classList.remove('opacity-100', 'translate-y-0');
+                el.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        function openInfoModal() {
+            playFx('tap');
+            const m = document.getElementById('info-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeInfoModal() {
+            const m = document.getElementById('info-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        let confirmCallback = null;
+        function askConfirm(title, desc, cb) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = cb;
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeConfirm() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        document.getElementById('confirm-yes').onclick = () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirm();
+        };
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function formatRupee(n) {
+            return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        }
+        function escHtml(s) {
+            return String(s).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+        }
+        function todayISO() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function switchMainTab(tab) {
+            playFx('tap');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.className = 'nav-btn muted-text flex flex-col items-center justify-center py-1.5 rounded-2xl transition';
+            });
+            document.getElementById('nav-' + tab).className = 'nav-btn accent-pill flex flex-col items-center justify-center py-1.5 rounded-2xl transition';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------
+        // 5. QUICK CALCULATOR LOGIC
+        // ---------------------------------------------------------
+        let calcStr = '';
+        function openCalcModal() {
+            playFx('tap');
+            const m = document.getElementById('calc-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeCalcModal() {
+            const m = document.getElementById('calc-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function calcIn(c) {
+            playFx('tap');
+            if (calcStr === '0' && !isNaN(c)) calcStr = c;
+            else calcStr += c;
+            document.getElementById('calc-disp').textContent = calcStr || '0';
+        }
+        function calcClear() {
+            calcStr = '';
+            document.getElementById('calc-disp').textContent = '0';
+            document.getElementById('calc-hist').textContent = '';
+        }
+        function calcBack() {
+            calcStr = calcStr.slice(0, -1);
+            document.getElementById('calc-disp').textContent = calcStr || '0';
+        }
+        function calcEq() {
+            try {
+                if (!calcStr) return;
+                const clean = calcStr.replace(/[^0-9+\-*/.%()]/g, '');
+                const val = Function('"use strict";return (' + clean + ')')();
+                document.getElementById('calc-hist').textContent = calcStr + ' =';
+                calcStr = String(Number(val.toFixed(4)));
+                document.getElementById('calc-disp').textContent = calcStr;
+                playFx('coin');
+            } catch {
+                showToast('Sahi number dalein!', '⚠️');
+            }
+        }
+        function copyCalcResult() {
+            const val = document.getElementById('calc-disp').textContent;
+            copyTextFallback(val);
+            showToast(`Result (${val}) copy ho gaya!`, '📋');
+        }
+
+        // ---------------------------------------------------------
+        // 6. TAB 1: BILL PRO (MATIN RAFIK NADAF EDITION)
+        // ---------------------------------------------------------
+        let billItems = [];
+        let savedBills = JSON.parse(localStorage.getItem('mn_bills') || '[]');
+        let billNumber = Number(localStorage.getItem('mn_bill_no') || 101);
+
+        function loadShopInfo() {
+            const saved = JSON.parse(localStorage.getItem('mn_shop') || '{}');
+            document.getElementById('bill-shop-name').value = saved.name || 'Matin Rafik Nadaf';
+            document.getElementById('bill-shop-phone').value = saved.phone || '';
+            document.getElementById('bill-date').value = todayISO();
+            renderReceipt();
+        }
+        function saveShopInfo() {
+            const name = document.getElementById('bill-shop-name').value.trim() || 'Matin Rafik Nadaf';
+            const phone = document.getElementById('bill-shop-phone').value.trim();
+            localStorage.setItem('mn_shop', JSON.stringify({ name, phone }));
+            renderReceipt();
+        }
+
+        function switchBillSub(sub) {
+            const isCreate = sub === 'create';
+            document.getElementById('bill-create-box').classList.toggle('hidden', !isCreate);
+            document.getElementById('bill-history-box').classList.toggle('hidden', isCreate);
+            document.getElementById('bsub-create').className = isCreate
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+            document.getElementById('bsub-history').className = !isCreate
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+            if (!isCreate) renderSavedBills();
+        }
+
+        function addBillItem() {
+            const nameEl = document.getElementById('item-name');
+            const qtyEl = document.getElementById('item-qty');
+            const rateEl = document.getElementById('item-rate');
+            const name = nameEl.value.trim();
+            const qty = parseFloat(qtyEl.value);
+            const rate = parseFloat(rateEl.value);
+
+            if (!name) return showToast('Saaman ka naam likhein!', '⚠️');
+            if (isNaN(qty) || qty <= 0) return showToast('Sahi matra (Qty) dalein!', '⚠️');
+            if (isNaN(rate) || rate < 0) return showToast('Sahi rate (₹) dalein!', '⚠️');
+
+            billItems.push({ id: Date.now(), name, qty, rate, total: qty * rate });
+            nameEl.value = '';
+            qtyEl.value = '1';
+            rateEl.value = '';
+            nameEl.focus();
+            playFx('coin');
+            renderReceipt();
+            showToast('Saaman bill mein jud gaya!');
+        }
+
+        function removeBillItem(id) {
+            billItems = billItems.filter(x => x.id !== id);
+            renderReceipt();
+        }
+
+        function getBillTotals() {
+            const sub = billItems.reduce((a, b) => a + b.total, 0);
+            const disc = parseFloat(document.getElementById('bill-disc').value) || 0;
+            const gstPct = parseFloat(document.getElementById('bill-gst').value) || 0;
+            const afterDisc = Math.max(0, sub - disc);
+            const gstAmt = (afterDisc * gstPct) / 100;
+            const grand = Math.max(0, afterDisc + gstAmt);
+            return { sub, disc, gstPct, gstAmt, grand };
+        }
+
+        function renderReceipt() {
+            const shop = document.getElementById('bill-shop-name').value.trim() || 'Matin Rafik Nadaf';
+            const phone = document.getElementById('bill-shop-phone').value.trim();
+            const cust = document.getElementById('bill-cust-name').value.trim() || 'Grahak';
+            const bDate = document.getElementById('bill-date').value || todayISO();
+
+            document.getElementById('bill-no-label').textContent = `Invoice #MN-${billNumber}`;
+            document.getElementById('rec-inv').textContent = `Bill #MN-${billNumber}`;
+            document.getElementById('rec-date').textContent = bDate;
+            document.getElementById('rec-shop').textContent = shop;
+
+            const phEl = document.getElementById('rec-phone');
+            if (phone) { phEl.textContent = `📞 ${phone}`; phEl.classList.remove('hidden'); }
+            else { phEl.classList.add('hidden'); }
+
+            document.getElementById('rec-cust').textContent = `Customer: ${cust}`;
+
+            const box = document.getElementById('rec-items');
+            if (billItems.length === 0) {
+                box.innerHTML = `<p class="text-center text-xs muted-text py-4">Abhi koi saaman nahi joda gaya hai.</p>`;
+            } else {
+                box.innerHTML = billItems.map((it, idx) => `
+                    <div class="flex items-center justify-between sub-surface bg-black/20 p-2.5 rounded-xl">
+                        <div class="pr-2">
+                            <p class="text-xs font-bold">${idx + 1}. ${escHtml(it.name)}</p>
+                            <p class="text-[10px] muted-text">${it.qty} × ${formatRupee(it.rate)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold" style="color: var(--accent-text);">${formatRupee(it.total)}</span>
+                            <button onclick="removeBillItem(${it.id})" class="text-rose-400 text-xs font-bold px-1.5 py-0.5 rounded bg-rose-500/15">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { sub, disc, gstPct, gstAmt, grand } = getBillTotals();
+            document.getElementById('rec-sub').textContent = formatRupee(sub);
+
+            const dLine = document.getElementById('rec-disc-line');
+            if (disc > 0) { dLine.classList.remove('hidden'); dLine.classList.add('flex'); document.getElementById('rec-disc-val').textContent = '-' + formatRupee(disc); }
+            else { dLine.classList.add('hidden'); dLine.classList.remove('flex'); }
+
+            const gLine = document.getElementById('rec-gst-line');
+            if (gstPct > 0 && gstAmt > 0) {
+                gLine.classList.remove('hidden'); gLine.classList.add('flex');
+                document.getElementById('rec-gst-lbl').textContent = `GST (${gstPct}%):`;
+                document.getElementById('rec-gst-val').textContent = '+' + formatRupee(gstAmt);
+            } else { gLine.classList.add('hidden'); gLine.classList.remove('flex'); }
+
+            document.getElementById('rec-grand').textContent = formatRupee(grand);
+        }
+
+        function formatBillMessage() {
+            const shop = document.getElementById('bill-shop-name').value.trim() || 'Matin Rafik Nadaf';
+            const phone = document.getElementById('bill-shop-phone').value.trim();
+            const cust = document.getElementById('bill-cust-name').value.trim() || 'Grahak';
+            const bDate = document.getElementById('bill-date').value || todayISO();
+            const { sub, disc, gstPct, gstAmt, grand } = getBillTotals();
+
+            let msg = `🧾 *${shop.toUpperCase()}*\n`;
+            if (phone) msg += `📞 Mob: ${phone}\n`;
+            msg += `🆔 Bill No: *#MN-${billNumber}*\n`;
+            msg += `📅 Date: ${bDate}\n`;
+            msg += `👤 Customer: *${cust}*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            billItems.forEach((it, idx) => {
+                msg += `${idx + 1}. ${it.name} (${it.qty} × ₹${it.rate}) = *₹${it.total}*\n`;
+            });
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `Subtotal: ${formatRupee(sub)}\n`;
+            if (disc > 0) msg += `Discount: -${formatRupee(disc)}\n`;
+            if (gstPct > 0 && gstAmt > 0) msg += `GST (${gstPct}%): +${formatRupee(gstAmt)}\n`;
+            msg += `💰 *KUL TOTAL: ${formatRupee(grand)}*\n`;
+            msg += `✍️ Signed by: *Matin Rafik Nadaf*\n🙏 Dhanyawad!`;
+            return msg;
+        }
+
+        function copyReceipt() {
+            if (billItems.length === 0) return showToast('Pehle bill mein saaman jodein!', '⚠️');
+            copyTextFallback(formatBillMessage());
+            playFx('coin');
+            showToast('Bill copy ho gaya! WhatsApp par paste karein.', '📋');
+        }
+
+        function shareReceiptWhatsApp() {
+            if (billItems.length === 0) return showToast('Pehle bill mein saaman jodein!', '⚠️');
+            const text = formatBillMessage();
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function saveBillHistory() {
+            if (billItems.length === 0) return showToast('Khaali bill save nahi ho sakta!', '⚠️');
+            const totals = getBillTotals();
+            const rec = {
+                id: Date.now(),
+                no: billNumber,
+                date: document.getElementById('bill-date').value || todayISO(),
+                cust: document.getElementById('bill-cust-name').value.trim() || 'Grahak',
+                items: [...billItems],
+                ...totals
+            };
+            savedBills.unshift(rec);
+            localStorage.setItem('mn_bills', JSON.stringify(savedBills));
+            billNumber++;
+            localStorage.setItem('mn_bill_no', String(billNumber));
+            document.getElementById('bill-hist-count').textContent = savedBills.length;
+
+            billItems = [];
+            document.getElementById('bill-cust-name').value = '';
+            document.getElementById('bill-disc').value = '0';
+            document.getElementById('bill-gst').value = '0';
+            renderReceipt();
+            playFx('win');
+            showToast(`Bill #MN-${rec.no} History mein save ho gaya!`, '💾');
+        }
+
+        function renderSavedBills() {
+            const box = document.getElementById('saved-bills-container');
+            document.getElementById('bill-hist-count').textContent = savedBills.length;
+            if (savedBills.length === 0) {
+                box.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs muted-text">Abhi tak koi bill save nahi kiya gaya hai.</div>`;
+                return;
+            }
+            box.innerHTML = savedBills.map(b => `
+                <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded accent-pill">#MN-${b.no}</span>
+                        <h4 class="text-sm font-extrabold mt-1">${escHtml(b.cust)}</h4>
+                        <p class="text-[11px] muted-text">${b.date} • ${b.items.length} items</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-base font-extrabold text-emerald-400">${formatRupee(b.grand)}</p>
+                        <div class="flex gap-1.5 mt-1.5 justify-end">
+                            <button onclick="reloadBill(${b.id})" class="px-2.5 py-1 rounded-lg accent-pill text-[11px] font-bold">Load</button>
+                            <button onclick="deleteSavedBill(${b.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[11px] font-bold">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function reloadBill(id) {
+            const b = savedBills.find(x => x.id === id);
+            if (!b) return;
+            billItems = JSON.parse(JSON.stringify(b.items));
+            document.getElementById('bill-cust-name').value = b.cust;
+            document.getElementById('bill-date').value = b.date;
+            document.getElementById('bill-disc').value = b.disc || 0;
+            document.getElementById('bill-gst').value = b.gstPct || 0;
+            switchBillSub('create');
+            renderReceipt();
+            showToast(`Bill #MN-${b.no} load ho gaya!`);
+        }
+
+        function deleteSavedBill(id) {
+            askConfirm('Bill Delete Karein?', 'Yeh purana bill history se hat jayega.', () => {
+                savedBills = savedBills.filter(x => x.id !== id);
+                localStorage.setItem('mn_bills', JSON.stringify(savedBills));
+                renderSavedBills();
+                showToast('Bill delete ho gaya.', '🗑️');
+            });
+        }
+
+        function resetCurrentBill() {
+            billItems = [];
+            document.getElementById('bill-cust-name').value = '';
+            document.getElementById('bill-disc').value = '0';
+            document.getElementById('bill-gst').value = '0';
+            document.getElementById('bill-date').value = todayISO();
+            renderReceipt();
+            showToast('Naya bill form taiyaar hai!');
+        }
+
+        // ---------------------------------------------------------
+        // 7. TAB 2: KHATA PRO (KAMAI & KHARCHA TRACKER)
+        // ---------------------------------------------------------
+        let khataType = 'income';
+        let khataFilter = 'all';
+        let khataList = JSON.parse(localStorage.getItem('mn_khata') || '[]');
+
+        function setKhataType(t) {
+            khataType = t;
+            document.getElementById('ktype-inc').className = t === 'income'
+                ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+            document.getElementById('ktype-exp').className = t === 'expense'
+                ? 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+        }
+
+        function setKhataFilter(f) {
+            khataFilter = f;
+            document.querySelectorAll('.kfilt-btn').forEach(b => {
+                b.className = 'kfilt-btn px-3 py-1 rounded-lg text-xs font-bold sub-surface bg-black/20';
+            });
+            document.getElementById('kfilt-' + f).className = 'kfilt-btn px-3 py-1 rounded-lg text-xs font-extrabold accent-btn';
+            renderKhata();
+        }
+
+        function addKhata() {
+            const amtEl = document.getElementById('khata-amt');
+            const noteEl = document.getElementById('khata-note');
+            const cat = document.getElementById('khata-cat').value;
+            const date = document.getElementById('khata-date').value || todayISO();
+            const amt = parseFloat(amtEl.value);
+            const note = noteEl.value.trim() || cat;
+
+            if (isNaN(amt) || amt <= 0) return showToast('Sahi rakam (₹) dalein!', '⚠️');
+
+            khataList.unshift({ id: Date.now(), type: khataType, amt, cat, note, date });
+            localStorage.setItem('mn_khata', JSON.stringify(khataList));
+            amtEl.value = '';
+            noteEl.value = '';
+            playFx(khataType === 'income' ? 'coin' : 'tap');
+            renderKhata();
+            showToast(khataType === 'income' ? 'Kamai darj ho gayi!' : 'Kharcha darj ho gaya!');
+        }
+
+        function deleteKhata(id) {
+            khataList = khataList.filter(x => x.id !== id);
+            localStorage.setItem('mn_khata', JSON.stringify(khataList));
+            renderKhata();
+            showToast('Entry delete ho gayi.', '🗑️');
+        }
+
+        function clearKhataAll() {
+            if (khataList.length === 0) return;
+            askConfirm('Poora Khata Saaf Karein?', 'Saari kamai aur kharche ki entries delete ho jayengi.', () => {
+                khataList = [];
+                localStorage.setItem('mn_khata', '[]');
+                renderKhata();
+                showToast('Khata saaf kar diya gaya.');
+            });
+        }
+
+        function shareKhataWhatsApp() {
+            let inc = 0, exp = 0;
+            khataList.forEach(x => x.type === 'income' ? inc += x.amt : exp += x.amt);
+            const msg = `📊 *MATIN RAFIK NADAF — KHATA REPORT*\n` +
+                `📅 Date: ${todayISO()}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `✅ Kul Kamai: *${formatRupee(inc)}*\n` +
+                `❌ Kul Kharcha: *${formatRupee(exp)}*\n` +
+                `💰 *Net Bachat: ${formatRupee(inc - exp)}*\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `Sent via Matin Super App`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function renderKhata() {
+            let inc = 0, exp = 0;
+            khataList.forEach(x => x.type === 'income' ? inc += x.amt : exp += x.amt);
+
+            document.getElementById('khata-bal').textContent = formatRupee(inc - exp);
+            document.getElementById('khata-inc-total').textContent = formatRupee(inc);
+            document.getElementById('khata-exp-total').textContent = formatRupee(exp);
+
+            const total = inc + exp;
+            const incPct = total > 0 ? Math.round((inc / total) * 100) : 50;
+            const expPct = total > 0 ? 100 - incPct : 50;
+            document.getElementById('khata-inc-pct').textContent = `${total > 0 ? incPct : 0}%`;
+            document.getElementById('khata-exp-pct').textContent = `${total > 0 ? expPct : 0}%`;
+            document.getElementById('khata-bar-inc').style.width = `${incPct}%`;
+            document.getElementById('khata-bar-exp').style.width = `${expPct}%`;
+
+            const q = document.getElementById('khata-search').value.toLowerCase();
+            const filtered = khataList.filter(x => {
+                const okType = khataFilter === 'all' || x.type === khataFilter;
+                const okText = x.note.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q);
+                return okType && okText;
+            });
+
+            const box = document.getElementById('khata-list');
+            if (filtered.length === 0) {
+                box.innerHTML = `<p class="text-center text-xs muted-text py-6">Koi hisab nahi mila.</p>`;
+                return;
+            }
+            box.innerHTML = filtered.map(x => {
+                const isInc = x.type === 'income';
+                return `
+                    <div class="sub-surface bg-black/20 p-3 rounded-2xl flex items-center justify-between">
+                        <div class="pr-2">
+                            <p class="text-xs font-bold">${escHtml(x.note)}</p>
+                            <p class="text-[10px] muted-text mt-0.5">${escHtml(x.cat)} • ${x.date}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold ${isInc ? 'text-emerald-400' : 'text-rose-400'}">
+                                ${isInc ? '+' : '-'}${formatRupee(x.amt)}
+                            </span>
+                            <button onclick="deleteKhata(${x.id})" class="text-rose-400 text-xs px-1.5 py-0.5 rounded bg-rose-500/15">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------
+        // 8. TAB 3: DIARY & TO-DO VAULT
+        // ---------------------------------------------------------
+        let diaryNotes = JSON.parse(localStorage.getItem('mn_diary') || '[]');
+        let todoList = JSON.parse(localStorage.getItem('mn_todos') || '[]');
+
+        function switchDiarySub(sub) {
+            const isNotes = sub === 'notes';
+            document.getElementById('diary-notes-box').classList.toggle('hidden', !isNotes);
+            document.getElementById('diary-todo-box').classList.toggle('hidden', isNotes);
+            document.getElementById('dsub-notes').className = isNotes
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+            document.getElementById('dsub-todo').className = !isNotes
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+        }
+
+        function saveDiaryNote() {
+            const eid = document.getElementById('diary-edit-id').value;
+            const title = document.getElementById('diary-title').value.trim() || 'Matin Diary Note';
+            const tag = document.getElementById('diary-tag').value;
+            const body = document.getElementById('diary-body').value.trim();
+
+            if (!body) return showToast('Pehle kuch likhein!', '⚠️');
+
+            if (eid) {
+                diaryNotes = diaryNotes.map(n => n.id === Number(eid) ? { ...n, title, tag, body, date: todayISO() } : n);
+                showToast('Note update ho gaya!');
+            } else {
+                diaryNotes.unshift({ id: Date.now(), title, tag, body, pinned: false, date: todayISO() });
+                showToast('Diary mein save ho gaya!');
+            }
+            localStorage.setItem('mn_diary', JSON.stringify(diaryNotes));
+            resetDiaryForm();
+            playFx('coin');
+            renderDiary();
+        }
+
+        function pinDiaryNote(id) {
+            diaryNotes = diaryNotes.map(n => n.id === id ? { ...n, pinned: !n.pinned } : n);
+            diaryNotes.sort((a, b) => Number(b.pinned) - Number(a.pinned));
+            localStorage.setItem('mn_diary', JSON.stringify(diaryNotes));
+            renderDiary();
+        }
+
+        function editDiaryNote(id) {
+            const n = diaryNotes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('diary-edit-id').value = n.id;
+            document.getElementById('diary-title').value = n.title;
+            document.getElementById('diary-tag').value = n.tag;
+            document.getElementById('diary-body').value = n.body;
+            document.getElementById('diary-form-title').textContent = '✏️ Note Edit Karein';
+            document.getElementById('diary-cancel-edit').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetDiaryForm() {
+            document.getElementById('diary-edit-id').value = '';
+            document.getElementById('diary-title').value = '';
+            document.getElementById('diary-body').value = '';
+            document.getElementById('diary-form-title').textContent = '✍️ Naya Note / Shayari Likhein';
+            document.getElementById('diary-cancel-edit').classList.add('hidden');
+        }
+
+        function shareDiaryWhatsApp(id) {
+            const n = diaryNotes.find(x => x.id === id);
+            if (!n) return;
+            const msg = `*${n.title}*\n\n${n.body}\n\n— _Matin Rafik Nadaf Diary_`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function copyDiaryNote(id) {
+            const n = diaryNotes.find(x => x.id === id);
+            if (!n) return;
+            copyTextFallback(`${n.title}\n${n.body}`);
+            showToast('Note copy ho gaya!', '📋');
+        }
+
+        function deleteDiaryNote(id) {
+            askConfirm('Note Delete Karein?', 'Kya aap is note ko hatana chahte hain?', () => {
+                diaryNotes = diaryNotes.filter(x => x.id !== id);
+                localStorage.setItem('mn_diary', JSON.stringify(diaryNotes));
+                renderDiary();
+                showToast('Note delete ho gaya.', '🗑️');
+            });
+        }
+
+        function renderDiary() {
+            const q = document.getElementById('diary-search').value.toLowerCase();
+            const list = diaryNotes.filter(n => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q) || n.tag.toLowerCase().includes(q));
+            const box = document.getElementById('diary-list');
+
+            if (list.length === 0) {
+                box.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs muted-text">Koi note nahi mila. Upar kuch likh kar save karein!</div>`;
+                return;
+            }
+            box.innerHTML = list.map(n => `
+                <div class="glass-card rounded-3xl p-4 space-y-2 ${n.pinned ? 'ring-2' : ''}" style="${n.pinned ? 'border-color: var(--accent-1);' : ''}">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded accent-pill">${escHtml(n.tag)}</span>
+                                <span class="text-[10px] muted-text">${n.date}</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold mt-1">${escHtml(n.title)}</h4>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="pinDiaryNote(${n.id})" class="p-1.5 rounded-lg sub-surface bg-black/20 text-xs" title="Pin">${n.pinned ? '📌' : '📍'}</button>
+                            <button onclick="copyDiaryNote(${n.id})" class="p-1.5 rounded-lg sub-surface bg-black/20 text-xs" title="Copy">📋</button>
+                            <button onclick="shareDiaryWhatsApp(${n.id})" class="p-1.5 rounded-lg bg-emerald-500/20 text-xs" title="WhatsApp">📲</button>
+                            <button onclick="editDiaryNote(${n.id})" class="p-1.5 rounded-lg sub-surface bg-black/20 text-xs" title="Edit">✏️</button>
+                            <button onclick="deleteDiaryNote(${n.id})" class="p-1.5 rounded-lg bg-rose-500/20 text-xs" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+                    <p class="text-xs muted-text whitespace-pre-line leading-relaxed pt-2 border-t" style="border-color: var(--card-border);">${escHtml(n.body)}</p>
+                </div>
+            `).join('');
+        }
+
+        // To-Do List
+        function addTodo() {
+            const inp = document.getElementById('todo-inp');
+            const prio = document.getElementById('todo-prio').value;
+            const text = inp.value.trim();
+            if (!text) return showToast('Kaam likhein!', '⚠️');
+            todoList.unshift({ id: Date.now(), text, prio, done: false });
+            localStorage.setItem('mn_todos', JSON.stringify(todoList));
+            inp.value = '';
+            playFx('tap');
+            renderTodos();
+        }
+
+        function toggleTodo(id) {
+            todoList = todoList.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            localStorage.setItem('mn_todos', JSON.stringify(todoList));
+            playFx('coin');
+            renderTodos();
+        }
+
+        function clearDoneTodos() {
+            todoList = todoList.filter(t => !t.done);
+            localStorage.setItem('mn_todos', JSON.stringify(todoList));
+            renderTodos();
+            showToast('Poore hue kaam saaf kiye gaye.');
+        }
+
+        function renderTodos() {
+            const total = todoList.length;
+            const done = todoList.filter(t => t.done).length;
+            document.getElementById('todo-left-cnt').textContent = total - done;
+            document.getElementById('todo-stat-lbl').textContent = `${done}/${total}`;
+            document.getElementById('todo-bar').style.width = total > 0 ? `${(done / total) * 100}%` : '0%';
+
+            const box = document.getElementById('todo-list');
+            if (total === 0) {
+                box.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs muted-text">Koi kaam pending nahi hai!</div>`;
+                return;
+            }
+            box.innerHTML = todoList.map(t => `
+                <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2 ${t.done ? 'opacity-60' : ''}">
+                    <button onclick="toggleTodo(${t.id})" class="flex items-center gap-2.5 text-left flex-1">
+                        <span class="w-5 h-5 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0" style="${t.done ? 'background: var(--accent-1); border-color: var(--accent-1); color: var(--btn-text);' : 'border-color: var(--text-muted);'}">
+                            ${t.done ? '✓' : ''}
+                        </span>
+                        <span class="text-xs font-bold ${t.done ? 'line-through muted-text' : ''}">
+                            ${t.prio === 'high' && !t.done ? '🔴 ' : ''}${escHtml(t.text)}
+                        </span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ---------------------------------------------------------
+        // 9. TAB 4: GK QUIZ PRO (28 QUESTIONS + 15s TIMER)
+        // ---------------------------------------------------------
+        const gkQuestions = [
+            // Bharat & Samvidhan (10)
+            { cat: 'Bharat', q: 'Bharat ka Samvidhan (Constitution) kab laagu hua tha?', opts: ['15 August 1947', '26 January 1950', '26 November 1949', '2 October 1950'], ans: 1, exp: '26 January 1950 ko Bharat ka Samvidhan poori tarah laagu hua tha.' },
+            { cat: 'Bharat', q: 'Bharatiya Samvidhan ka Janak (Father) kise kaha jata hai?', opts: ['Mahatma Gandhi', 'Dr. B.R. Ambedkar', 'Sardar Patel', 'Dr. Rajendra Prasad'], ans: 1, exp: 'Dr. Bhimrao Ambedkar Drafting Committee ke adhyaksh the.' },
+            { cat: 'Bharat', q: 'Tirange ke Ashok Chakra mein kitni tilliyan (spokes) hoti hain?', opts: ['20', '22', '24', '26'], ans: 2, exp: 'Ashok Chakra mein neele rang ki 24 tilliyan hoti hain.' },
+            { cat: 'Bharat', q: 'Bharat ka Rashtriya Mudra chinh (₹) kisne design kiya tha?', opts: ['Udaya Kumar', 'Nandan Nilekani', 'Raghuram Rajan', 'Amartya Sen'], ans: 0, exp: 'IIT Bombay ke Udaya Kumar ne 2010 mein ₹ symbol banaya.' },
+            { cat: 'Bharat', q: 'Lok Sabha ka sadasya banne ke liye nyuntam aayu kya hai?', opts: ['18 varsh', '21 varsh', '25 varsh', '30 varsh'], ans: 2, exp: 'Lok Sabha ke liye 25 saal aur Rajya Sabha ke liye 30 saal zaroori hai.' },
+            { cat: 'Bharat', q: 'Bharat ka Rashtriya Vriksh (National Tree) kaunsa hai?', opts: ['Peepal', 'Neem', 'Bargad (Banyan)', 'Aam'], ans: 2, exp: 'Bargad (Banyan Tree) Bharat ka rashtriya vriksh hai.' },
+            { cat: 'Bharat', q: 'Kshetrafal ke hisab se Bharat ka sabse chhota rajya kaunsa hai?', opts: ['Sikkim', 'Goa', 'Tripura', 'Manipur'], ans: 1, exp: 'Goa area ke hisab se Bharat ka sabse chhota rajya hai.' },
+            { cat: 'Bharat', q: 'Bharat ke pehle Rashtrapati (President) kaun the?', opts: ['Dr. S. Radhakrishnan', 'Dr. Rajendra Prasad', 'Zakir Husain', 'V.V. Giri'], ans: 1, exp: 'Dr. Rajendra Prasad Bharat ke pratham Rashtrapati the.' },
+            { cat: 'Bharat', q: 'ISRO ka mukhyalay (Headquarters) kahan sthit hai?', opts: ['Mumbai', 'New Delhi', 'Bengaluru', 'Hyderabad'], ans: 2, exp: 'ISRO ka mukhyalay Karnataka ke Bengaluru shahar mein hai.' },
+            { cat: 'Bharat', q: 'Bharat ka Rashtriya Khel (National Aquatic Animal) kaunsa hai?', opts: ['Magarmachh', 'Ganga Dolphin', 'Kachhua', 'Hilsa Machhli'], ans: 1, exp: 'Ganga River Dolphin Bharat ka rashtriya jaliya jeev hai.' },
+
+            // Vigyan & Tech (9)
+            { cat: 'Vigyan', q: 'Surya ke prakash se humein kaunsa Vitamin milta hai?', opts: ['Vitamin A', 'Vitamin B12', 'Vitamin C', 'Vitamin D'], ans: 3, exp: 'Dhoop se hamari skin Vitamin D banati hai.' },
+            { cat: 'Vigyan', q: 'Manav sharir ki sabse badi haddi (Longest Bone) kaunsi hai?', opts: ['Stapes', 'Femur (Jaangh ki haddi)', 'Humerus', 'Tibia'], ans: 1, exp: 'Femur jaangh mein hoti hai aur sharir ki sabse lambi haddi hai.' },
+            { cat: 'Vigyan', q: 'Paani ka ubalne ka taapman (Boiling Point) kitna hota hai?', opts: ['50°C', '80°C', '100°C', '120°C'], ans: 2, exp: 'Saamanya dabav par paani 100°C par ubalta hai.' },
+            { cat: 'Vigyan', q: 'Kaunsi gas aag bujhane (Fire Extinguisher) mein kaam aati hai?', opts: ['Oxygen', 'Hydrogen', 'Carbon Dioxide (CO2)', 'Nitrogen'], ans: 2, exp: 'CO2 oxygen ki supply rok kar aag bujhati hai.' },
+            { cat: 'Vigyan', q: 'Laal Rakt Kanikaon (RBC) ka nirman sharir mein kahan hota hai?', opts: ['Hriday (Heart)', 'Asthi Majja (Bone Marrow)', 'Phephde', 'Dimag'], ans: 1, exp: 'RBC ka nirman Bone Marrow mein hota hai.' },
+            { cat: 'Vigyan', q: 'Computer mein WWW ka poora naam (Full Form) kya hai?', opts: ['World Web Wide', 'World Wide Web', 'Wide World Web', 'Web World Wide'], ans: 1, exp: 'WWW ka full form World Wide Web hai.' },
+            { cat: 'Vigyan', q: 'Saurmandal (Solar System) ka sabse bada grah kaunsa hai?', opts: ['Prithvi', 'Mangal', 'Brihaspati (Jupiter)', 'Shani'], ans: 2, exp: 'Jupiter (Brihaspati) saurmandal ka sabse bada grah hai.' },
+            { cat: 'Vigyan', q: 'Chandrayaan-3 ke Lander ka naam kya rakha gaya tha?', opts: ['Pragyan', 'Vikram', 'Aditya', 'Gagan'], ans: 1, exp: 'Lander ka naam Vikram aur Rover ka naam Pragyan tha.' },
+            { cat: 'Vigyan', q: 'CPU ko computer ka kya kaha jata hai?', opts: ['Aankh', 'Dimag (Brain)', 'Haath', 'Dil'], ans: 1, exp: 'CPU (Central Processing Unit) ko computer ka dimag kehte hain.' },
+
+            // Itihas & Bhugol (9)
+            { cat: 'Itihas', q: 'Duniya ki sabse lambi nadi (Longest River) kaunsi hai?', opts: ['Amazon', 'Neel (Nile)', 'Ganga', 'Yangtze'], ans: 1, exp: 'Africa ki Neel (Nile) nadi duniya ki sabse lambi nadi hai.' },
+            { cat: 'Itihas', q: 'Chhatrapati Shivaji Maharaj ka rajyabhishek kis kile mein hua tha?', opts: ['Sinhagad', 'Pratapgad', 'Raigad', 'Shivneri'], ans: 2, exp: '1674 mein Raigad kile mein Shivaji Maharaj ka rajyabhishek hua.' },
+            { cat: 'Itihas', q: 'Dandi March (Namak Satyagrah) kis varsh shuru hua tha?', opts: ['1920', '1930', '1942', '1947'], ans: 1, exp: 'Mahatma Gandhi ne 1930 mein Sabarmati se Dandi tak yatra ki.' },
+            { cat: 'Itihas', q: 'Kark Rekha (Tropic of Cancer) Bharat ke kitne rajyon se guzarti hai?', opts: ['6', '7', '8', '9'], ans: 2, exp: 'Kark Rekha Bharat ke 8 rajyon se hokar guzarti hai.' },
+            { cat: 'Itihas', q: 'Hawa Mahal Bharat ke kis shahar mein sthit hai?', opts: ['Udaipur', 'Jodhpur', 'Jaipur', 'Bikaner'], ans: 2, exp: 'Hawa Mahal Pink City Jaipur (Rajasthan) mein hai.' },
+            { cat: 'Itihas', q: 'Azad Hind Fauj ka netritva kisne kiya tha?', opts: ['Bhagat Singh', 'Subhas Chandra Bose', 'Chandrashekhar Azad', 'Sardar Patel'], ans: 1, exp: 'Netaji Subhas Chandra Bose ne Azad Hind Fauj ka netritva kiya.' },
+            { cat: 'Itihas', q: 'Bharat mein sabse zyada barish kis jagah hoti hai?', opts: ['Shimla', 'Mawsynram (Meghalaya)', 'Darjeeling', 'Munnar'], ans: 1, exp: 'Meghalaya ke Mawsynram mein duniya ki sabse zyada barish hoti hai.' },
+            { cat: 'Itihas', q: 'Taj Mahal kis Mughal badshah ne banwaya tha?', opts: ['Akbar', 'Jahangir', 'Shah Jahan', 'Aurangzeb'], ans: 2, exp: 'Shah Jahan ne Agra mein Taj Mahal banwaya tha.' },
+            { cat: 'Itihas', q: 'Gateway of India Bharat ke kis shahar mein sthit hai?', opts: ['New Delhi', 'Mumbai', 'Kolkata', 'Chennai'], ans: 1, exp: 'Gateway of India Maharashtra ki rajdhani Mumbai mein hai.' }
+        ];
+
+        let qPool = [...gkQuestions];
+        let qCat = 'All';
+        let qIdx = 0;
+        let qScore = 0;
+        let qStreak = 0;
+        let qLocked = false;
+        let qTimer = null;
+        let qSec = 15;
+
+        function setQuizCat(cat) {
+            qCat = cat;
+            document.querySelectorAll('.qcat-btn').forEach(b => {
+                b.className = 'qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold sub-surface bg-black/20 shrink-0';
+            });
+            document.getElementById('qcat-' + cat).className = 'qcat-btn px-3 py-1.5 rounded-xl text-xs font-extrabold accent-btn shrink-0';
+            startQuiz();
+        }
+
+        function startQuiz() {
+            clearInterval(qTimer);
+            qPool = qCat === 'All' ? [...gkQuestions] : gkQuestions.filter(x => x.cat === qCat);
+            qIdx = 0; qScore = 0; qStreak = 0;
+            document.getElementById('quiz-best').textContent = localStorage.getItem('mn_quiz_best') || '0';
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-streak').textContent = '🔥 Streak: 0';
+            document.getElementById('quiz-end-card').classList.add('hidden');
+            document.getElementById('quiz-play-card').classList.remove('hidden');
+            renderQuizQ();
+        }
+
+        function renderQuizQ() {
+            clearInterval(qTimer);
+            qLocked = false;
+            const item = qPool[qIdx];
+            document.getElementById('quiz-prog').textContent = `Sawal ${qIdx + 1} / ${qPool.length}`;
+            document.getElementById('quiz-tag').textContent = item.cat + ' GK';
+            document.getElementById('quiz-q').textContent = item.q;
+            document.getElementById('quiz-exp').classList.add('hidden');
+            document.getElementById('quiz-next').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-opts').innerHTML = item.opts.map((o, i) => `
+                <button onclick="pickQuizOpt(${i})" id="qo-${i}" class="w-full text-left p-3 rounded-2xl sub-surface bg-black/20 border border-white/10 text-xs font-bold flex items-center gap-2.5 active:scale-98 transition">
+                    <span class="w-6 h-6 rounded-lg accent-pill flex items-center justify-center font-extrabold shrink-0">${letters[i]}</span>
+                    <span>${o}</span>
+                </button>
+            `).join('');
+
+            qSec = 15;
+            document.getElementById('quiz-timer').textContent = `⏱️ 15s`;
+            document.getElementById('quiz-time-bar').style.width = '100%';
+            qTimer = setInterval(() => {
+                qSec--;
+                document.getElementById('quiz-timer').textContent = `⏱️ ${qSec}s`;
+                document.getElementById('quiz-time-bar').style.width = `${(qSec / 15) * 100}%`;
+                if (qSec <= 0) {
+                    clearInterval(qTimer);
+                    pickQuizOpt(-1);
+                }
+            }, 1000);
+        }
+
+        function pickQuizOpt(choice) {
+            if (qLocked) return;
+            qLocked = true;
+            clearInterval(qTimer);
+
+            const item = qPool[qIdx];
+            const ok = choice === item.ans;
+
+            item.opts.forEach((_, i) => {
+                const btn = document.getElementById('qo-' + i);
+                btn.disabled = true;
+                if (i === item.ans) {
+                    btn.className = 'w-full text-left p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-xs font-extrabold text-emerald-300 flex items-center gap-2.5';
+                } else if (i === choice) {
+                    btn.className = 'w-full text-left p-3 rounded-2xl bg-rose-500/20 border-2 border-rose-500 text-xs font-extrabold text-rose-300 flex items-center gap-2.5';
+                }
+            });
+
+            const exp = document.getElementById('quiz-exp');
+            if (ok) {
+                qScore++; qStreak++;
+                playFx('coin');
+                exp.className = 'p-3 rounded-2xl text-xs leading-relaxed border bg-emerald-500/15 border-emerald-500/30 text-emerald-300 block';
+                exp.innerHTML = `<strong>🎉 Sahi Jawab!</strong> ${item.exp}`;
+            } else {
+                qStreak = 0;
+                playFx('buzz');
+                exp.className = 'p-3 rounded-2xl text-xs leading-relaxed border bg-rose-500/15 border-rose-500/30 text-rose-300 block';
+                exp.innerHTML = `<strong>${choice === -1 ? '⏰ Time Up!' : '❌ Galat Jawab!'}</strong> ${item.exp}`;
+            }
+
+            const prevBest = Number(localStorage.getItem('mn_quiz_best') || 0);
+            if (qScore > prevBest) {
+                localStorage.setItem('mn_quiz_best', String(qScore));
+                document.getElementById('quiz-best').textContent = String(qScore);
+            }
+
+            document.getElementById('quiz-score').textContent = qScore;
+            document.getElementById('quiz-streak').textContent = `🔥 Streak: ${qStreak}`;
+            const nxt = document.getElementById('quiz-next');
+            nxt.textContent = qIdx === qPool.length - 1 ? 'Result Dekhein 🏆' : 'Agla Sawal →';
+            nxt.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            qIdx++;
+            if (qIdx < qPool.length) renderQuizQ();
+            else {
+                playFx('win');
+                document.getElementById('quiz-play-card').classList.add('hidden');
+                document.getElementById('quiz-end-card').classList.remove('hidden');
+                document.getElementById('quiz-end-score').textContent = `${qScore} / ${qPool.length}`;
+                const pct = Math.round((qScore / qPool.length) * 100);
+                document.getElementById('quiz-rank').textContent = pct >= 80 ? '🏆 GENIUS MASTER' : pct >= 50 ? '⭐ SMART LEARNER' : '📚 KEEP PRACTICING';
+                document.getElementById('quiz-end-msg').textContent = `Aapne ${pct}% sawalon ke bilkul sahi jawab diye!`;
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 10. TAB 5: GAME ZONE (MINIMAX ZERO-KATA + MEMORY MATCH)
+        // ---------------------------------------------------------
+        function switchGameSub(sub) {
+            const isTTT = sub === 'ttt';
+            document.getElementById('game-ttt-box').classList.toggle('hidden', !isTTT);
+            document.getElementById('game-mem-box').classList.toggle('hidden', isTTT);
+            document.getElementById('gsub-ttt').className = isTTT
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+            document.getElementById('gsub-mem').className = !isTTT
+                ? 'py-2 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition'
+                : 'py-2 rounded-xl text-xs font-bold muted-text transition';
+        }
+
+        // Game 1: Zero-Kata with Unbeatable Minimax AI
+        let board = Array(9).fill('');
+        let turn = 'X';
+        let gameLive = true;
+        let tScore = { X: 0, O: 0, D: 0 };
+        const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+        function tapTTT(i) {
+            const mode = document.getElementById('ttt-mode').value;
+            if (!gameLive || board[i] !== '') return;
+            if (mode !== '2p' && turn === 'O') return;
+            makeMoveTTT(i, turn);
+            if (gameLive && mode !== '2p' && turn === 'O') {
+                setTimeout(() => aiMoveTTT(mode), 280);
+            }
+        }
+
+        function checkWinnerBoard(b) {
+            for (const [a, c, d] of winLines) {
+                if (b[a] && b[a] === b[c] && b[a] === b[d]) return { winner: b[a], line: [a, c, d] };
+            }
+            if (!b.includes('')) return { winner: 'D', line: null };
+            return null;
+        }
+
+        function makeMoveTTT(i, p) {
+            board[i] = p;
+            playFx('tap');
+            const cell = document.getElementById('tc-' + i);
+            cell.textContent = p;
+            cell.style.color = p === 'X' ? '#34d399' : '#fb7185';
+
+            const res = checkWinnerBoard(board);
+            const st = document.getElementById('ttt-status');
+            const mode = document.getElementById('ttt-mode').value;
+
+            if (res) {
+                gameLive = false;
+                if (res.winner === 'D') {
+                    tScore.D++;
+                    document.getElementById('ttt-sd').textContent = tScore.D;
+                    st.textContent = '🤝 Match Draw (Barabar)!';
+                } else {
+                    tScore[res.winner]++;
+                    document.getElementById('ttt-sx').textContent = tScore.X;
+                    document.getElementById('ttt-so').textContent = tScore.O;
+                    res.line.forEach(idx => document.getElementById('tc-' + idx).classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-500/20'));
+                    if (mode === '2p') {
+                        st.textContent = `🎉 Khiladi ${res.winner === 'X' ? '1 (X)' : '2 (O)'} Jeet Gaya!`;
+                        playFx('win');
+                    } else {
+                        st.textContent = res.winner === 'X' ? '🎉 Shabaash Matin Bhai! Aap Jeet Gaye!' : '🤖 Computer Jeet Gaya!';
+                        playFx(res.winner === 'X' ? 'win' : 'buzz');
+                    }
+                }
+                return;
+            }
+
+            turn = p === 'X' ? 'O' : 'X';
+            st.textContent = mode === '2p'
+                ? `Khiladi ${turn === 'X' ? '1 (X)' : '2 (O)'} Ki Baari`
+                : (turn === 'X' ? 'Aapki Baari (X)' : 'Computer Soch Raha Hai...');
+        }
+
+        function minimax(b, depth, isMax) {
+            const res = checkWinnerBoard(b);
+            if (res) {
+                if (res.winner === 'O') return 10 - depth;
+                if (res.winner === 'X') return depth - 10;
+                return 0;
+            }
+            if (isMax) {
+                let best = -Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (b[i] === '') {
+                        b[i] = 'O';
+                        best = Math.max(best, minimax(b, depth + 1, false));
+                        b[i] = '';
+                    }
+                }
+                return best;
+            } else {
+                let best = Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (b[i] === '') {
+                        b[i] = 'X';
+                        best = Math.min(best, minimax(b, depth + 1, true));
+                        b[i] = '';
+                    }
+                }
+                return best;
+            }
+        }
+
+        function aiMoveTTT(mode) {
+            if (!gameLive) return;
+            const empty = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+            let move = -1;
+
+            if (mode === 'hard') {
+                let bestScore = -Infinity;
+                for (const idx of empty) {
+                    board[idx] = 'O';
+                    const score = minimax(board, 0, false);
+                    board[idx] = '';
+                    if (score > bestScore) { bestScore = score; move = idx; }
+                }
+            } else {
+                move = empty[Math.floor(Math.random() * empty.length)];
+            }
+            if (move !== -1 && move !== undefined) makeMoveTTT(move, 'O');
+        }
+
+        function resetTTT(clearScores) {
+            board = Array(9).fill('');
+            turn = 'X';
+            gameLive = true;
+            for (let i = 0; i < 9; i++) {
+                const c = document.getElementById('tc-' + i);
+                c.textContent = '';
+                c.className = 'sub-surface bg-black/30 rounded-2xl flex items-center justify-center text-4xl font-extrabold aspect-square active:scale-90 transition';
+            }
+            const mode = document.getElementById('ttt-mode').value;
+            document.getElementById('ttt-lx').textContent = mode === '2p' ? 'Player 1 (X)' : 'Jeet (X)';
+            document.getElementById('ttt-lo').textContent = mode === '2p' ? 'Player 2 (O)' : 'Haar (O)';
+            if (clearScores) {
+                tScore = { X: 0, O: 0, D: 0 };
+                document.getElementById('ttt-sx').textContent = '0';
+                document.getElementById('ttt-so').textContent = '0';
+                document.getElementById('ttt-sd').textContent = '0';
+            }
+            document.getElementById('ttt-status').textContent = mode === '2p' ? 'Khiladi 1 (X) Ki Baari' : 'Aapki Baari (X)';
+        }
+
+        // Game 2: Memory Card Match (4x4 = 16 cards)
+        const emojis = ['👑', '🚀', '💎', '🦁', '🔥', '⚡', '🎯', '🌟'];
+        let mDeck = [];
+        let mOpen = [];
+        let mMatched = 0;
+        let mMoves = 0;
+        let mLock = false;
+        let mSeconds = 0;
+        let mTimer = null;
+        let mStarted = false;
+
+        function initMemory() {
+            clearInterval(mTimer);
+            mDeck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            mOpen = []; mMatched = 0; mMoves = 0; mLock = false; mSeconds = 0; mStarted = false;
+            document.getElementById('mem-moves').textContent = '0';
+            document.getElementById('mem-time').textContent = '0s';
+            document.getElementById('mem-win-banner').classList.add('hidden');
+            const best = localStorage.getItem('mn_mem_best');
+            document.getElementById('mem-best').textContent = best ? `${best}m` : '--';
+
+            document.getElementById('mem-board').innerHTML = mDeck.map((em, i) => `
+                <div onclick="flipMem(${i})" id="mc-${i}" class="mem-card aspect-square">
+                    <div class="mem-inner">
+                        <div class="mem-face accent-btn font-extrabold text-base shadow">MN</div>
+                        <div class="mem-face mem-back sub-surface bg-black/40 border-2 text-2xl" style="border-color: var(--accent-1);">${em}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipMem(i) {
+            if (mLock) return;
+            const card = document.getElementById('mc-' + i);
+            if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            if (!mStarted) {
+                mStarted = true;
+                mTimer = setInterval(() => {
+                    mSeconds++;
+                    document.getElementById('mem-time').textContent = `${mSeconds}s`;
+                }, 1000);
+            }
+
+            playFx('tap');
+            card.classList.add('flipped');
+            mOpen.push({ i, em: mDeck[i], card });
+
+            if (mOpen.length === 2) {
+                mMoves++;
+                document.getElementById('mem-moves').textContent = mMoves;
+                mLock = true;
+                const [a, b] = mOpen;
+                if (a.em === b.em) {
+                    a.card.classList.add('matched');
+                    b.card.classList.add('matched');
+                    mMatched += 2;
+                    mOpen = [];
+                    mLock = false;
+                    playFx('coin');
+                    if (mMatched === mDeck.length) {
+                        clearInterval(mTimer);
+                        playFx('win');
+                        const prev = Number(localStorage.getItem('mn_mem_best') || 999);
+                        if (mMoves < prev) {
+                            localStorage.setItem('mn_mem_best', String(mMoves));
+                            document.getElementById('mem-best').textContent = `${mMoves}m`;
+                        }
+                        const wb = document.getElementById('mem-win-banner');
+                        wb.textContent = `🎉 Kamaal Matin Bhai! ${mMoves} moves aur ${mSeconds}s mein jeet liya!`;
+                        wb.classList.remove('hidden');
+                    }
+                } else {
+                    setTimeout(() => {
+                        a.card.classList.remove('flipped');
+                        b.card.classList.remove('flipped');
+                        mOpen = [];
+                        mLock = false;
+                    }, 650);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 11. BOOTSTRAP ON LOAD
+        // ---------------------------------------------------------
+        window.onload = function () {
+            const savedTheme = localStorage.getItem('mn_theme') || 'obsidian';
+            applyTheme(savedTheme, true);
+            document.getElementById('sound-emoji').textContent = soundOn ? '🔊' : '🔇';
+            document.getElementById('khata-date').value = todayISO();
+            document.getElementById('bill-hist-count').textContent = savedBills.length;
+            loadShopInfo();
+            renderKhata();
+            renderDiary();
+            renderTodos();
+            startQuiz();
+            initMemory();
+        };
+    </script>
+</body>
+</html>
+```
