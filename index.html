@@ -1,587 +1,510 @@
-
 <!DOCTYPE html>
-<html lang="hi" data-theme="obsidian">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#09090b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Matin Repairing Shop — Super App | Matin Rafik Nadaf</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='900' font-size='200' fill='%2309090b' text-anchor='middle'%3EMN%3C/text%3E%3C/svg%3E">
-    <style>
-        /* =========================================================
-           1. THEME VARIABLES (5 LIVE SWITCHABLE THEMES)
-           ========================================================= */
-        :root, [data-theme="obsidian"] {
-            --bg-main: #09090b;
-            --bg-grad: radial-gradient(circle at top right, #2b1d07 0%, #0c0a09 50%, #050505 100%);
-            --header-bg: rgba(14, 12, 10, 0.94);
-            --card-bg: rgba(28, 25, 23, 0.88);
-            --card-solid: #1c1917;
-            --sub-bg: rgba(12, 10, 9, 0.72);
-            --border-col: rgba(245, 158, 11, 0.28);
-            --text-main: #fafaf9;
-            --text-muted: #a8a29e;
-            --accent-1: #f59e0b;
-            --accent-2: #d97706;
-            --accent-soft: rgba(245, 158, 11, 0.16);
-            --accent-text: #fcd34d;
-            --hero-grad: linear-gradient(135deg, #451a03 0%, #1c1917 52%, #78350f 100%);
-            --btn-text: #09090b;
-        }
-        [data-theme="cyber"] {
-            --bg-main: #020617;
-            --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 50%, #020617 100%);
-            --header-bg: rgba(2, 6, 23, 0.94);
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --card-solid: #1e293b;
-            --sub-bg: rgba(15, 23, 42, 0.78);
-            --border-col: rgba(99, 102, 241, 0.34);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-1: #6366f1;
-            --accent-2: #06b6d4;
-            --accent-soft: rgba(99, 102, 241, 0.20);
-            --accent-text: #67e8f9;
-            --hero-grad: linear-gradient(135deg, #312e81 0%, #0f172a 55%, #164e63 100%);
-            --btn-text: #ffffff;
-        }
-        [data-theme="emerald"] {
-            --bg-main: #011612;
-            --bg-grad: radial-gradient(circle at top right, #064e3b 0%, #022c22 50%, #011612 100%);
-            --header-bg: rgba(2, 34, 26, 0.94);
-            --card-bg: rgba(6, 78, 59, 0.65);
-            --card-solid: #064e3b;
-            --sub-bg: rgba(2, 44, 34, 0.80);
-            --border-col: rgba(16, 185, 129, 0.34);
-            --text-main: #ecfdf5;
-            --text-muted: #6ee7b7;
-            --accent-1: #10b981;
-            --accent-2: #059669;
-            --accent-soft: rgba(16, 185, 129, 0.20);
-            --accent-text: #6ee7b7;
-            --hero-grad: linear-gradient(135deg, #065f46 0%, #022c22 55%, #115e59 100%);
-            --btn-text: #022c22;
-        }
-        [data-theme="crimson"] {
-            --bg-main: #0c0206;
-            --bg-grad: radial-gradient(circle at top right, #4c0519 0%, #1f0710 50%, #0c0206 100%);
-            --header-bg: rgba(24, 5, 12, 0.94);
-            --card-bg: rgba(63, 14, 29, 0.72);
-            --card-solid: #3f0e1d;
-            --sub-bg: rgba(31, 7, 16, 0.82);
-            --border-col: rgba(244, 63, 94, 0.34);
-            --text-main: #fff1f2;
-            --text-muted: #fda4af;
-            --accent-1: #f43f5e;
-            --accent-2: #ea580c;
-            --accent-soft: rgba(244, 63, 94, 0.20);
-            --accent-text: #fda4af;
-            --hero-grad: linear-gradient(135deg, #881337 0%, #1f0710 55%, #7c2d12 100%);
-            --btn-text: #ffffff;
-        }
-        [data-theme="daylight"] {
-            --bg-main: #f1f5f9;
-            --bg-grad: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%);
-            --header-bg: rgba(255, 255, 255, 0.96);
-            --card-bg: #ffffff;
-            --card-solid: #ffffff;
-            --sub-bg: #f1f5f9;
-            --border-col: rgba(37, 99, 235, 0.22);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-1: #2563eb;
-            --accent-2: #1d4ed8;
-            --accent-soft: rgba(37, 99, 235, 0.12);
-            --accent-text: #1d4ed8;
-            --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #0f172a 100%);
-            --btn-text: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Matin Repairing Shop — Super App</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --card: #131a2a;
+    --card2: #1a2338;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --danger: #ef4444;
+    --border: rgba(255,255,255,0.1);
+  }
+  body.theme-blue { --bg:#070d1f; --card:#0f1936; --card2:#16244a; --accent:#38bdf8; }
+  body.theme-green { --bg:#06140e; --card:#0d241a; --card2:#143627; --accent:#10b981; }
+  body.theme-light { --bg:#f1f5f9; --card:#ffffff; --card2:#e2e8f0; --text:#0f172a; --muted:#475569; --border:rgba(0,0,0,0.1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+  .header {
+    background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: #000;
+    font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; }
+  .brand p { font-size: 11px; color: var(--muted); }
+  .top-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer; font-weight: 600;
+  }
+  .container { padding: 14px; max-width: 600px; margin: auto; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; margin-bottom: 14px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent); display:flex; justify-content:space-between; align-items:center; }
+  .btn {
+    background: var(--accent); color: #000; border: none; padding: 10px 14px;
+    border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn-red { background: var(--danger); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 8px; outline: none;
+  }
+  .qr-box {
+    background: #fff; padding: 14px; border-radius: 14px; text-align: center; color: #000; margin: 10px auto; max-width: 250px;
+  }
+  .qr-box img { width: 190px; height: 190px; display: block; margin: 0 auto 8px; }
+  .rate-item {
+    display: flex; justify-content: space-between; align-items: center; padding: 10px 0;
+    border-bottom: 1px solid var(--border); gap: 8px;
+  }
+  .rate-item:last-child { border-bottom: none; }
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; z-index: 50;
+  }
+  .nav button {
+    background: none; border: none; color: var(--muted); font-size: 11px; padding: 6px 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; font-weight: 600;
+  }
+  .nav button.active { color: var(--accent); }
+  .nav button span { font-size: 18px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .badge { background: var(--card2); padding: 3px 8px; border-radius: 6px; font-size: 11px; color: var(--accent); }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; width: 100%; max-width: 340px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .calc-grid button { padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; background: var(--card2); color: var(--text); cursor: pointer; }
+</style>
+</head>
+<body>
 
-        /* =========================================================
-           2. RESET & CORE LAYOUT (100% SELF-CONTAINED CSS)
-           ========================================================= */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-main);
-            background-image: var(--bg-grad);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            padding-bottom: 88px;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-        button, input, select, textarea {
-            font-family: inherit;
-            color: inherit;
-        }
-        button {
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        .hidden { display: none !important; }
+<div class="header">
+  <div class="brand">
+    <div class="logo">MR</div>
+    <div>
+      <h1>Matin Repairing Shop</h1>
+      <p>Matin Rafik Nadaf • 7972678203</p>
+    </div>
+  </div>
+  <div class="top-btns">
+    <button class="icon-btn" onclick="cycleTheme()" title="Theme">🎨</button>
+    <button class="icon-btn" onclick="openCalc()" title="Calculator">🧮</button>
+  </div>
+</div>
 
-        /* =========================================================
-           3. STICKY HEADER & THEME BAR
-           ========================================================= */
-        .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: var(--header-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-col);
-        }
-        .header-inner {
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .brand-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-align: left;
-            min-width: 0;
-            flex: 1;
-        }
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 900;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-        .brand-text { min-width: 0; }
-        .brand-title-row {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .brand-title {
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .badge-pro {
-            font-size: 9px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 6px;
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            border: 1px solid var(--border-col);
-            flex-shrink: 0;
-        }
-        .brand-sub {
-            font-size: 10.5px;
-            font-weight: 600;
-            color: var(--accent-text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .header-tools {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-        .btn-dl {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-size: 11px;
-            font-weight: 800;
-            padding: 7px 10px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-        }
-        .btn-tool {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-        .theme-bar {
-            border-top: 1px solid var(--border-col);
-            padding: 8px 12px;
-        }
-        .theme-bar-inner {
-            max-width: 540px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .theme-bar-inner::-webkit-scrollbar { display: none; }
-        .tpill {
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-            border: 1px solid var(--border-col);
-            background: var(--sub-bg);
-            color: var(--text-main);
-            flex-shrink: 0;
-        }
-        .tpill.active-theme {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-        }
+<div class="container">
 
-        /* =========================================================
-           4. CONTAINERS, CARDS, INPUTS & BUTTONS
-           ========================================================= */
-        .main-wrap {
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 14px 12px;
-        }
-        .tab-panel { display: none; }
-        .tab-panel.active {
-            display: block;
-            animation: fadeUp 0.22s ease-out;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .stack-14 > * + * { margin-top: 14px; }
-        .stack-10 > * + * { margin-top: 10px; }
-        .stack-8 > * + * { margin-top: 8px; }
+  <!-- TAB 1: SHOP, QR & RATE LIST -->
+  <div id="tab-shop" class="section active">
+    <div class="card">
+      <div class="card-title">
+        <span>🏪 Shop & UPI Payment QR</span>
+        <span class="badge">Verified</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        Owner: <b style="color:var(--text)">Matin Rafik Nadaf</b><br>
+        Mobile: <b style="color:var(--text)">+91 7972678203</b><br>
+        Bank: <b style="color:var(--text)">Bank Of Maharashtra</b>
+      </p>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <a href="tel:7972678203" class="btn btn-blue" style="text-decoration:none;">📞 Call Now</a>
+        <a href="[https://wa.me/917972678203?text=Hello%20Matin%20Repairing%20Shop](https://wa.me/917972678203?text=Hello%20Matin%20Repairing%20Shop)" target="_blank" class="btn btn-green" style="text-decoration:none;">💬 WhatsApp</a>
+      </div>
+      <div class="qr-box">
+        <img id="upiQrImg" src="[https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dmatinnadaf1640%40okicici%26pn%3DMatin%2520Nadaf%26cu%3DINR](https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dmatinnadaf1640%40okicici%26pn%3DMatin%2520Nadaf%26cu%3DINR)" alt="UPI QR">
+        <div style="font-weight:800; font-size:14px;">Matin Nadaf</div>
+        <div style="font-size:11px; color:#333; margin-top:2px;">UPI: matinnadaf1640@okicici</div>
+        <div style="font-size:10px; color:#666; margin-top:4px;">Scan with GPay / PhonePe / Paytm</div>
+      </div>
+      <div style="margin-top:10px;">
+        <input type="number" id="qrAmt" placeholder="Custom Amount ₹ (Optional)" oninput="updateQr()">
+      </div>
+    </div>
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 20px;
-            padding: 15px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-        }
-        .sub-box {
-            background: var(--sub-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 14px;
-            padding: 11px;
-        }
-        .hero-card {
-            background: var(--hero-grad);
-            color: #ffffff;
-            border-radius: 22px;
-            padding: 16px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-            border: 1px solid rgba(255,255,255,0.14);
-        }
+    <div class="card">
+      <div class="card-title">
+        <span>🔧 Mobile Repairing Rate List</span>
+        <button class="btn" style="padding:5px 10px; font-size:11px;" onclick="shareRates()">Share 📲</button>
+      </div>
+      <input type="text" id="rateSearch" placeholder="🔍 Search service (Display, Battery, Jack...)" oninput="renderRates()">
+      <div id="rateList"></div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">+ Naya Rate Jodein</div>
+        <div class="grid-2">
+          <input type="text" id="newService" placeholder="Kaam (e.g. Folder)">
+          <input type="number" id="newPrice" placeholder="Rate ₹">
+        </div>
+        <button class="btn" style="width:100%;" onclick="addRate()">Add Rate</button>
+      </div>
+    </div>
 
-        .inp {
-            width: 100%;
-            background: var(--sub-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12.5px;
-            color: var(--text-main);
-            outline: none;
-        }
-        .inp:focus {
-            border-color: var(--accent-1);
-            box-shadow: 0 0 0 2px var(--accent-soft);
-        }
-        .lbl {
-            display: block;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
+    <div class="card">
+      <div class="card-title"><span>📊 Custom QR / Barcode Generator</span></div>
+      <input type="text" id="customQrText" placeholder="Number, IMEI, Link ya Text likhein..." value="7972678203">
+      <button class="btn" style="width:100%; margin-bottom:10px;" onclick="makeCustomQr()">Generate QR Code</button>
+      <div class="qr-box" style="max-width:200px;">
+        <img id="customQrImg" src="[https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=7972678203](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=7972678203)" style="width:150px; height:150px;">
+      </div>
+    </div>
+  </div>
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-            font-size: 12.5px;
-            padding: 11px 14px;
-            border-radius: 13px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-        }
-        .btn-primary:active, .btn-soft:active, .btn-green:active, .btn-red:active {
-            transform: scale(0.97);
-        }
-        .btn-soft {
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            border: 1px solid var(--border-col);
-            font-weight: 700;
-            font-size: 12px;
-            padding: 9px 12px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-        .btn-green {
-            background: #059669;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-        .btn-red {
-            background: rgba(225, 29, 72, 0.16);
-            color: #fb7185;
-            border: 1px solid rgba(225, 29, 72, 0.32);
-            font-weight: 700;
-            font-size: 11.5px;
-            padding: 7px 10px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .w-full { width: 100%; }
+  <!-- TAB 2: BILL GENERATOR -->
+  <div id="tab-bill" class="section">
+    <div class="card">
+      <div class="card-title"><span>🧾 Customer Bill Maker</span></div>
+      <input type="text" id="custName" placeholder="Customer Name">
+      <input type="tel" id="custPhone" placeholder="Customer Mobile (Optional)">
+      <div class="grid-2">
+        <input type="text" id="billItem" placeholder="Repair / Part Name">
+        <input type="number" id="billPrice" placeholder="Amount ₹">
+      </div>
+      <button class="btn" style="width:100%; margin-bottom:12px;" onclick="addBillItem()">+ Add Item to Bill</button>
+      <div id="billItemsList"></div>
+      <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding:10px 0; border-top:1px solid var(--border); margin-top:8px;">
+        <span>Total Bill:</span>
+        <span style="color:var(--accent);">₹<span id="billTotal">0</span></span>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-green" onclick="sendBillWhatsApp()">📲 Send WhatsApp</button>
+        <button class="btn btn-red" onclick="clearBill()">🗑️ Clear Bill</button>
+      </div>
+    </div>
+  </div>
 
-        /* Grid & Flex Helpers */
-        .row-between {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .row-gap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
+  <!-- TAB 3: HISAB / KHATA -->
+  <div id="tab-hisab" class="section">
+    <div class="card">
+      <div class="card-title"><span>💰 Rozana Hisab (Khata)</span></div>
+      <div class="grid-2" style="text-align:center; margin-bottom:12px;">
+        <div style="background:var(--card2); padding:10px; border-radius:12px;">
+          <div style="font-size:11px; color:var(--muted);">Kul Kamai (+)</div>
+          <div style="font-size:18px; font-weight:800; color:#10b981;">₹<span id="totIn">0</span></div>
+        </div>
+        <div style="background:var(--card2); padding:10px; border-radius:12px;">
+          <div style="font-size:11px; color:var(--muted);">Kul Kharcha (-)</div>
+          <div style="font-size:18px; font-weight:800; color:#ef4444;">₹<span id="totOut">0</span></div>
+        </div>
+      </div>
+      <div style="text-align:center; background:var(--card2); padding:10px; border-radius:12px; margin-bottom:12px;">
+        <div style="font-size:12px; color:var(--muted);">Net Balance</div>
+        <div style="font-size:22px; font-weight:900; color:var(--accent);">₹<span id="netBal">0</span></div>
+      </div>
+      <input type="text" id="khataNote" placeholder="Details (e.g. Display Profit / Parts Purchase)">
+      <div class="grid-2">
+        <input type="number" id="khataAmt" placeholder="Amount ₹">
+        <select id="khataType">
+          <option value="in">Kamai (+)</option>
+          <option value="out">Kharcha (-)</option>
+        </select>
+      </div>
+      <button class="btn" style="width:100%;" onclick="addKhata()">Save Entry</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>📜 Recent Entries</span></div>
+      <div id="khataList"></div>
+    </div>
+  </div>
 
-        /* Sub-tabs */
-        .sub-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 16px;
-            padding: 5px;
-        }
-        .sub-tab-btn {
-            padding: 9px 8px;
-            border-radius: 11px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-align: center;
-        }
-        .sub-tab-btn.active {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-        }
+  <!-- TAB 4: DIARY / NOTES -->
+  <div id="tab-diary" class="section">
+    <div class="card">
+      <div class="card-title"><span>📓 Diary & Important Notes</span></div>
+      <input type="text" id="noteTitle" placeholder="Title (e.g. Parts Order List / Shayari)">
+      <textarea id="noteBody" rows="3" placeholder="Yahan likhein..."></textarea>
+      <button class="btn" style="width:100%;" onclick="addNote()">Save Note</button>
+    </div>
+    <div id="notesList"></div>
+  </div>
 
-        /* Text Utilities */
-        .t-xs { font-size: 11.5px; }
-        .t-sm { font-size: 13px; }
-        .t-md { font-size: 15px; }
-        .t-lg { font-size: 18px; }
-        .t-xl { font-size: 24px; }
-        .fw-bold { font-weight: 700; }
-        .fw-black { font-weight: 800; }
-        .t-muted { color: var(--text-muted); }
-        .t-accent { color: var(--accent-text); }
-        .t-emerald { color: #34d399; }
-        .t-rose { color: #fb7185; }
-        .t-center { text-align: center; }
+  <!-- TAB 5: GK QUIZ & GAME -->
+  <div id="tab-fun" class="section">
+    <div class="card">
+      <div class="card-title"><span>🧠 GK Quiz Practice</span><span class="badge">Score: <span id="qScore">0</span></span></div>
+      <p id="qText" style="font-size:15px; font-weight:700; margin-bottom:12px;"></p>
+      <div id="qOpts"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>🎮 Zero-Kata (Tic-Tac-Toe)</span><button class="btn" style="padding:4px 10px; font-size:11px;" onclick="resetGame()">Reset</button></div>
+      <p id="gStatus" style="font-size:13px; color:var(--muted); margin-bottom:10px;">Aapki Baari (X)</p>
+      <div id="board" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:240px; margin:auto;"></div>
+    </div>
+  </div>
 
-        /* =========================================================
-           5. MODALS & TOAST (PROPERLY HIDDEN UNTIL OPENED)
-           ========================================================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(5px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .modal-backdrop.open {
-            display: flex;
-        }
-        .modal-card {
-            background: var(--card-solid);
-            border: 1px solid var(--border-col);
-            color: var(--text-main);
-            border-radius: 24px;
-            width: 100%;
-            max-width: 360px;
-            padding: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.65);
-        }
-        .toast-box {
-            position: fixed;
-            top: 64px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-16px);
-            z-index: 70;
-            width: 90%;
-            max-width: 390px;
-            background: var(--card-solid);
-            border: 1px solid var(--accent-1);
-            color: var(--text-main);
-            padding: 11px 14px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s, transform 0.25s;
-        }
-        .toast-box.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+</div>
 
-        /* =========================================================
-           6. QR & BARCODE STYLING
-           ========================================================= */
-        .qr-frame {
-            background: #ffffff;
-            padding: 14px;
-            border-radius: 20px;
-            display: inline-block;
-            border: 3px solid var(--accent-1);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-        .qr-frame canvas {
-            display: block;
-            margin: 0 auto;
-        }
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <button class="active" onclick="switchTab('shop', this)"><span>🏪</span>Shop & QR</button>
+  <button onclick="switchTab('bill', this)"><span>🧾</span>Bill</button>
+  <button onclick="switchTab('hisab', this)"><span>💰</span>Hisab</button>
+  <button onclick="switchTab('diary', this)"><span>📓</span>Diary</button>
+  <button onclick="switchTab('fun', this)"><span>🎮</span>Quiz/Game</button>
+</div>
 
-        /* =========================================================
-           7. GAMES STYLING (TIC-TAC-TOE & MEMORY MATCH)
-           ========================================================= */
-        .ttt-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            max-width: 270px;
-            margin: 0 auto;
-            padding: 10px;
-            background: var(--sub-bg);
-            border-radius: 20px;
-            border: 1px solid var(--border-col);
-        }
-        .ttt-cell {
-            aspect-ratio: 1 / 1;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 14px;
-            font-size: 32px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ttt-cell.win-cell {
-            border-color: #34d399;
-            background: rgba(16, 185, 129, 0.22);
-        }
-        .mem-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            max-width: 290px;
-            margin: 0 auto;
-        }
-        .mem-tile {
-            aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            font-size: 22px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            border: 1px solid var(--border-col);
-        }
-        .mem-tile.open {
-            background: var(--sub-bg);
-            color: var(--text-main);
-            border: 2px solid var(--accent-1);
-        }
+<!-- CALCULATOR MODAL -->
+<div id="calcModal" class="modal">
+  <div class="modal-box">
+    <div class="card-title"><span>🧮 Quick Calculator</span><button class="icon-btn" onclick="closeCalc()">✕</button></div>
+    <input type="text" id="calcDisplay" readonly value="0" style="text-align:right; font-size:22px; font-weight:800;">
+    <div class="calc-grid">
+      <button onclick="cPress('C')" style="background:var(--danger); color:#fff;">C</button>
+      <button onclick="cPress('/')">÷</button>
+      <button onclick="cPress('*')">×</button>
+      <button onclick="cPress('B')">⌫</button>
+      <button onclick="cPress('7')">7</button>
+      <button onclick="cPress('8')">8</button>
+      <button onclick="cPress('9')">9</button>
+      <button onclick="cPress('-')">-</button>
+      <button onclick="cPress('4')">4</button>
+      <button onclick="cPress('5')">5</button>
+      <button onclick="cPress('6')">6</button>
+      <button onclick="cPress('+')">+</button>
+      <button onclick="cPress('1')">1</button>
+      <button onclick="cPress('2')">2</button>
+      <button onclick="cPress('3')">3</button>
+      <button onclick="cPress('=')" style="background:var(--accent); color:#000;">=</button>
+      <button onclick="cPress('0')" style="grid-column:span 2;">0</button>
+      <button onclick="cPress('.')">.</button>
+    </div>
+  </div>
+</div>
 
-        /* =========================================================
-           8. FIXED BOTTOM NAVIGATION BAR (6 TABS)
-           ========================================================= */
-        .bottom-nav {
-     
+<script>
+  // TABS
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // THEMES
+  const themes = ['', 'theme-blue', 'theme-green', 'theme-light'];
+  let tIdx = 0;
+  function cycleTheme() {
+    tIdx = (tIdx + 1) % themes.length;
+    document.body.className = themes[tIdx];
+  }
+
+  // UPI QR
+  function updateQr() {
+    const amt = document.getElementById('qrAmt').value;
+    let url = "upi://pay?pa=matinnadaf1640@okicici&pn=Matin%20Nadaf&cu=INR";
+    if (amt && Number(amt) > 0) url += "&am=" + amt;
+    document.getElementById('upiQrImg').src = "[https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=](https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=)" + encodeURIComponent(url);
+  }
+  function makeCustomQr() {
+    const txt = document.getElementById('customQrText').value || "7972678203";
+    document.getElementById('customQrImg').src = "[https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=)" + encodeURIComponent(txt);
+  }
+
+  // RATE LIST
+  let rates = JSON.parse(localStorage.getItem('mr_rates')) || [
+    { name: "Combo Display / Folder Change", price: 1200 },
+    { name: "Original Battery Replacement", price: 650 },
+    { name: "Charging Jack / CC Board", price: 250 },
+    { name: "Speaker / Ringer / Mic Repair", price: 200 },
+    { name: "Software Flashing / Unlock", price: 300 },
+    { name: "Tempered Glass + Back Cover", price: 150 }
+  ];
+  function renderRates() {
+    const q = document.getElementById('rateSearch').value.toLowerCase();
+    const box = document.getElementById('rateList');
+    box.innerHTML = "";
+    rates.forEach((r, i) => {
+      if (!r.name.toLowerCase().includes(q)) return;
+      box.innerHTML += `<div class="rate-item">
+        <div><div style="font-size:14px; font-weight:600;">${r.name}</div><div style="font-size:13px; color:var(--accent); font-weight:700;">₹${r.price}</div></div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="padding:5px 8px; font-size:11px;" onclick="sendToBill('${r.name}', ${r.price})">+ Bill</button>
+          <button class="btn btn-red" style="padding:5px 8px; font-size:11px;" onclick="delRate(${i})">✕</button>
+        </div>
+      </div>`;
+    });
+  }
+  function addRate() {
+    const name = document.getElementById('newService').value.trim();
+    const price = Number(document.getElementById('newPrice').value);
+    if (!name || !price) return alert("Kaam aur Rate dono likhein");
+    rates.push({ name, price });
+    localStorage.setItem('mr_rates', JSON.stringify(rates));
+    document.getElementById('newService').value = "";
+    document.getElementById('newPrice').value = "";
+    renderRates();
+  }
+  function delRate(i) {
+    rates.splice(i, 1);
+    localStorage.setItem('mr_rates', JSON.stringify(rates));
+    renderRates();
+  }
+  function shareRates() {
+    let msg = "*Matin Repairing Shop - Rate List*\nOwner: Matin Rafik Nadaf\nMob: 7972678203\n\n";
+    rates.forEach(r => msg += `• ${r.name}: ₹${r.price}\n`);
+    window.open("[https://wa.me/?text=](https://wa.me/?text=)" + encodeURIComponent(msg), "_blank");
+  }
+
+  // BILL
+  let billItems = [];
+  function sendToBill(name, price) {
+    billItems.push({ name, price });
+    renderBill();
+    alert(name + " Bill mein jud gaya!");
+  }
+  function addBillItem() {
+    const name = document.getElementById('billItem').value.trim();
+    const price = Number(document.getElementById('billPrice').value);
+    if (!name || !price) return;
+    billItems.push({ name, price });
+    document.getElementById('billItem').value = "";
+    document.getElementById('billPrice').value = "";
+    renderBill();
+  }
+  function renderBill() {
+    const list = document.getElementById('billItemsList');
+    list.innerHTML = "";
+    let total = 0;
+    billItems.forEach((b, i) => {
+      total += b.price;
+      list.innerHTML += `<div class="rate-item"><span>${b.name}</span><span><b>₹${b.price}</b> <button onclick="billItems.splice(${i},1);renderBill()" style="background:none;border:none;color:var(--danger);margin-left:6px;">✕</button></span></div>`;
+    });
+    document.getElementById('billTotal').innerText = total;
+  }
+  function clearBill() { billItems = []; renderBill(); }
+  function sendBillWhatsApp() {
+    if (!billItems.length) return alert("Pehle bill mein item jodein");
+    const cname = document.getElementById('custName').value || "Customer";
+    const cphone = document.getElementById('custPhone').value.replace(/\D/g, '');
+    let total = 0;
+    let txt = `*MATIN REPAIRING SHOP*\nOwner: Matin Rafik Nadaf\nMob: 7972678203\n------------------\nCustomer: ${cname}\nDate: ${new Date().toLocaleDateString()}\n------------------\n`;
+    billItems.forEach(b => { txt += `• ${b.name} : ₹${b.price}\n`; total += b.price; });
+    txt += `------------------\n*TOTAL: ₹${total}*\nUPI Pay: matinnadaf1640@okicici\nThank You!`;
+    const url = cphone ? `[https://wa.me/91$](https://wa.me/91$){cphone}?text=${encodeURIComponent(txt)}` : `[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(txt)}`;
+    window.open(url, "_blank");
+  }
+
+  // KHATA
+  let khata = JSON.parse(localStorage.getItem('mr_khata')) || [];
+  function addKhata() {
+    const note = document.getElementById('khataNote').value.trim();
+    const amt = Number(document.getElementById('khataAmt').value);
+    const type = document.getElementById('khataType').value;
+    if (!note || !amt) return;
+    khata.unshift({ note, amt, type, date: new Date().toLocaleDateString() });
+    localStorage.setItem('mr_khata', JSON.stringify(khata));
+    document.getElementById('khataNote').value = "";
+    document.getElementById('khataAmt').value = "";
+    renderKhata();
+  }
+  function renderKhata() {
+    let tin = 0, tout = 0;
+    const list = document.getElementById('khataList');
+    list.innerHTML = "";
+    khata.forEach((k, i) => {
+      if (k.type === 'in') tin += k.amt; else tout += k.amt;
+      list.innerHTML += `<div class="rate-item">
+        <div><div style="font-weight:600; font-size:13px;">${k.note}</div><div style="font-size:11px; color:var(--muted);">${k.date}</div></div>
+        <div><b style="color:${k.type==='in'?'#10b981':'#ef4444'}">${k.type==='in'?'+':'-'}₹${k.amt}</b> <button onclick="khata.splice(${i},1);localStorage.setItem('mr_khata',JSON.stringify(khata));renderKhata()" style="background:none;border:none;color:var(--muted);margin-left:5px;">✕</button></div>
+      </div>`;
+    });
+    document.getElementById('totIn').innerText = tin;
+    document.getElementById('totOut').innerText = tout;
+    document.getElementById('netBal').innerText = tin - tout;
+  }
+
+  // DIARY
+  let notes = JSON.parse(localStorage.getItem('mr_notes')) || [];
+  function addNote() {
+    const t = document.getElementById('noteTitle').value.trim();
+    const b = document.getElementById('noteBody').value.trim();
+    if (!t && !b) return;
+    notes.unshift({ t: t || "Note", b, d: new Date().toLocaleDateString() });
+    localStorage.setItem('mr_notes', JSON.stringify(notes));
+    document.getElementById('noteTitle').value = "";
+    document.getElementById('noteBody').value = "";
+    renderNotes();
+  }
+  function renderNotes() {
+    const list = document.getElementById('notesList');
+    list.innerHTML = "";
+    notes.forEach((n, i) => {
+      list.innerHTML += `<div class="card"><div class="card-title"><span>${n.t}</span><button onclick="notes.splice(${i},1);localStorage.setItem('mr_notes',JSON.stringify(notes));renderNotes()" class="btn btn-red" style="padding:3px 8px;font-size:11px;">Delete</button></div><p style="font-size:13px;white-space:pre-wrap;">${n.b}</p></div>`;
+    });
+  }
+
+  // QUIZ
+  const qs = [
+    { q: "Bharat ki rajdhani kya hai?", o: ["Mumbai", "New Delhi", "Pune", "Kolkata"], a: 1 },
+    { q: "Maharashtra ki rajdhani kaunsi hai?", o: ["Nagpur", "Nashik", "Mumbai", "Dharashiv"], a: 2 },
+    { q: "Mobile battery kis prakar ki hoti hai?", o: ["Lithium-ion", "Lead Acid", "Nickel", "Zinc"], a: 0 },
+    { q: "1 GB mein kitne MB hote hain?", o: ["1000 MB", "512 MB", "1024 MB", "2048 MB"], a: 2 },
+    { q: "UPI ka full form kya hai?", o: ["Unified Payments Interface", "Universal Pay India", "United Payment ID", "None"], a: 0 }
+  ];
+  let qi = 0, score = 0;
+  function loadQuiz() {
+    const cur = qs[qi % qs.length];
+    document.getElementById('qText').innerText = (qi + 1) + ". " + cur.q;
+    const box = document.getElementById('qOpts');
+    box.innerHTML = "";
+    cur.o.forEach((opt, idx) => {
+      box.innerHTML += `<button class="btn btn-outline" style="width:100%; margin-bottom:6px; justify-content:flex-start;" onclick="ansQuiz(${idx})">${opt}</button>`;
+    });
+  }
+  function ansQuiz(idx) {
+    if (idx === qs[qi % qs.length].a) { score += 10; document.getElementById('qScore').innerText = score; alert("Sahi Jawab! +10"); }
+    else alert("Galat Jawab!");
+    qi++; loadQuiz();
+  }
+
+  // GAME
+  let cells = Array(9).fill(""), over = false;
+  function renderBoard() {
+    const b = document.getElementById('board');
+    b.innerHTML = "";
+    cells.forEach((c, i) => {
+      b.innerHTML += `<button onclick="play(${i})" style="height:70px; font-size:26px; font-weight:900; border-radius:12px; border:1px solid var(--border); background:var(--card2); color:${c==='X'?'var(--accent)':'#38bdf8'};">${c}</button>`;
+    });
+  }
+  function play(i) {
+    if (cells[i] || over) return;
+    cells[i] = "X"; renderBoard();
+    if (checkWin("X")) { document.getElementById('gStatus').innerText = "🎉 Aap Jeet Gaye!"; over = true; return; }
+    if (!cells.includes("")) { document.getElementById('gStatus').innerText = "Match Draw!"; over = true; return; }
+    let empty = cells.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
+    let ai = empty[Math.floor(Math.random() * empty.length)];
+    cells[ai] = "O"; renderBoard();
+    if (checkWin("O")) { document.getElementById('gStatus').innerText = "Computer Jeet Gaya!"; over = true; }
+  }
+  function checkWin(p) {
+    const w = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    return w.some(a => a.every(i => cells[i] === p));
+  }
+  function resetGame() { cells = Array(9).fill(""); over = false; document.getElementById('gStatus').innerText = "Aapki Baari (X)"; renderBoard(); }
+
+  // CALCULATOR
+  let cExp = "";
+  function openCalc() { document.getElementById('calcModal').classList.add('open'); }
+  function closeCalc() { document.getElementById('calcModal').classList.remove('open'); }
+  function cPress(k) {
+    if (k === 'C') cExp = "";
+    else if (k === 'B') cExp = cExp.slice(0, -1);
+    else if (k === '=') { try { cExp = String(eval(cExp)); } catch { cExp = "Error"; } }
+    else cExp += k;
+    document.getElementById('calcDisplay').value = cExp || "0";
+  }
+
+  renderRates(); renderKhata(); renderNotes(); loadQuiz(); renderBoard();
+</script>
+</body>
+</html>
