@@ -2,119 +2,503 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matin Repairing Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Matin Repairing Shop — Super App</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#0f172a;color:#f8fafc;padding:12px 12px 75px}
-.top{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px;border:1px solid #334155}
-.top h1{font-size:18px;color:#f59e0b}
-.top p{font-size:12px;color:#94a3b8;margin-top:3px}
-.card{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px;border:1px solid #334155}
-.card h2{font-size:15px;color:#f59e0b;margin-bottom:10px}
-input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:8px;font-size:14px}
-.btn{background:#f59e0b;color:#000;border:none;padding:10px 14px;border-radius:8px;font-weight:700;width:100%;cursor:pointer;font-size:14px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.qr{background:#fff;padding:12px;border-radius:12px;text-align:center;color:#000;max-width:220px;margin:10px auto}
-.qr img{width:170px;height:170px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #334155;font-size:14px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #334155}
-.nav button{background:none;border:none;color:#94a3b8;padding:10px 4px;font-size:12px;font-weight:700}
-.nav button.act{color:#f59e0b}
-.sec{display:none}.sec.act{display:block}
+  :root {
+    --bg: #090d16;
+    --card: #111827;
+    --card2: #1f2937;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    --accent: #f59e0b;
+    --accent-txt: #000000;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --red: #ef4444;
+    --border: rgba(255,255,255,0.1);
+  }
+  body.t-cyber { --bg:#050814; --card:#0d1326; --card2:#162040; --accent:#00f0ff; --accent-txt:#000; }
+  body.t-emerald { --bg:#04120c; --card:#0a2117; --card2:#113626; --accent:#10b981; --accent-txt:#000; }
+  body.t-crimson { --bg:#140609; --card:#240b10; --card2:#38121a; --accent:#fb7185; --accent-txt:#000; }
+  body.t-light { --bg:#f3f4f6; --card:#ffffff; --card2:#e5e7eb; --text:#111827; --muted:#4b5563; --accent:#d97706; --accent-txt:#fff; --border:rgba(0,0,0,0.12); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 84px; transition: 0.2s; }
+
+  .header {
+    background: var(--card); padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: var(--accent-txt);
+    font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .brand p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .h-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    width: 36px; height: 36px; border-radius: 10px; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
+  .wrap { max-width: 580px; margin: 0 auto; padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .c-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .c-title { font-size: 15px; font-weight: 800; color: var(--accent); }
+  .badge { background: var(--card2); color: var(--accent); padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); }
+
+  input, select, textarea {
+    width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 10px 12px; border-radius: 10px; font-size: 14px; margin-bottom: 8px; outline: none;
+  }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  .btn {
+    background: var(--accent); color: var(--accent-txt); border: none; padding: 10px 14px;
+    border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+  }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-out { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+
+  .qr-card {
+    background: #ffffff; color: #111827; border-radius: 14px; padding: 14px;
+    text-align: center; max-width: 240px; margin: 10px auto; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .qr-card img { width: 185px; height: 185px; display: block; margin: 0 auto 8px; }
+
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border); gap: 8px;
+  }
+  .row:last-child { border-bottom: none; }
+
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 6px 2px; z-index: 40;
+  }
+  .nav button {
+    background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer;
+  }
+  .nav button.active { color: var(--accent); }
+  .nav button span { font-size: 17px; }
+
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    z-index: 90; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .m-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; width: 100%; max-width: 340px; }
+  .c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .c-grid button { padding: 14px; font-size: 16px; font-weight: 800; border-radius: 10px; border: none; background: var(--card2); color: var(--text); cursor: pointer; }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <h1>🔧 Matin Repairing Shop</h1>
-  <p>Matin Rafik Nadaf • Mob: 7972678203</p>
-</div>
-
-<div id="s1" class="sec act">
-  <div class="card">
-    <h2>💳 Scan & Pay (UPI QR)</h2>
-    <div class="g2" style="margin-bottom:8px">
-      <a href="tel:7972678203" class="btn" style="background:#2563eb;color:#fff;text-align:center;text-decoration:none">📞 Call</a>
-      <a href="https://wa.me/917972678203" class="btn" style="background:#16a34a;color:#fff;text-align:center;text-decoration:none">💬 WhatsApp</a>
+<div class="header">
+  <div class="brand">
+    <div class="avatar">MR</div>
+    <div>
+      <h1>Matin Repairing Shop</h1>
+      <p>Matin Rafik Nadaf • 7972678203</p>
     </div>
-    <div class="qr">
-      <img id="qimg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3Dmatinnadaf1640%40okicici%26pn%3DMatin%2520Nadaf%26cu%3DINR">
-      <b>Matin Nadaf</b><br><small>matinnadaf1640@okicici</small>
-    </div>
-    <input type="number" id="amt" placeholder="Amount ₹ likhein (Optional)" oninput="setQr()">
   </div>
-  <div class="card">
-    <h2>📊 Custom Barcode / QR</h2>
-    <input id="ctxt" value="7972678203" placeholder="Number ya Text likhein">
-    <button class="btn" onclick="document.getElementById('cimg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(ctxt.value)">QR Banayein</button>
-    <div class="qr" style="max-width:180px"><img id="cimg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=7972678203" style="width:140px;height:140px"></div>
+  <div class="h-actions">
+    <button class="icon-btn" onclick="openModal('themeModal')" title="Themes">🎨</button>
+    <button class="icon-btn" onclick="openModal('calcModal')" title="Calculator">🧮</button>
+    <button class="icon-btn" onclick="downloadHtml()" title="Download App">⬇️</button>
   </div>
 </div>
 
-<div id="s2" class="sec">
-  <div class="card">
-    <h2>📋 Mobile Repairing Rate List</h2>
-    <div id="rlist"></div>
-    <div style="margin-top:10px" class="g2">
-      <input id="rn" placeholder="Service Name">
-      <input id="rp" type="number" placeholder="Rate ₹">
+<div class="wrap">
+
+  <!-- TAB 1: RATES & QR -->
+  <div id="t-shop" class="tab active">
+    <div class="card">
+      <div class="c-head">
+        <span class="c-title">🏪 Shop Card & UPI QR</span>
+        <span class="badge">PRO</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+        Owner: <b style="color:var(--text)">Matin Rafik Nadaf</b><br>
+        Mobile: <b style="color:var(--text)">+91 7972678203</b><br>
+        Bank: <b style="color:var(--text)">Bank Of Maharashtra</b>
+      </p>
+      <div class="g2" style="margin-bottom:10px;">
+        <a href="tel:7972678203" class="btn btn-blue">📞 Call Now</a>
+        <a href="https://wa.me/917972678203?text=Hello%20Matin%20Repairing%20Shop" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+      </div>
+      <div class="qr-card">
+        <img id="upiQr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dmatinnadaf1640%40okicici%26pn%3DMatin%2520Nadaf%26cu%3DINR" alt="UPI QR">
+        <div style="font-weight:900; font-size:14px;">Matin Nadaf</div>
+        <div style="font-size:11px; color:#374151; margin-top:2px;">UPI: matinnadaf1640@okicici</div>
+        <div style="font-size:10px; color:#6b7280; margin-top:3px;">Scan with GPay / PhonePe / Paytm</div>
+      </div>
+      <input type="number" id="upiAmt" placeholder="Custom Payment Amount ₹ (Optional)" oninput="updateUpiQr()">
     </div>
-    <button class="btn" onclick="addR()">+ Rate Jodein</button>
+
+    <div class="card">
+      <div class="c-head">
+        <span class="c-title">🔧 Mobile Repairing Rate List</span>
+        <button class="btn" style="padding:5px 10px; font-size:11px;" onclick="shareRates()">Share 📲</button>
+      </div>
+      <input type="text" id="rSearch" placeholder="🔍 Search service (Display, Battery, Jack...)" oninput="renderRates()">
+      <div id="rList"></div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">+ Add / Update Rate</div>
+        <div class="g2">
+          <input type="text" id="rName" placeholder="Service (e.g. Folder)">
+          <input type="number" id="rPrice" placeholder="Price ₹">
+        </div>
+        <button class="btn" style="width:100%;" onclick="addRate()">Add to Rate List</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="c-head"><span class="c-title">📊 Custom QR / Barcode Maker</span></div>
+      <input type="text" id="cQrIn" value="7972678203" placeholder="Number, IMEI, Link ya Text likhein">
+      <button class="btn" style="width:100%;" onclick="makeCustomQr()">Generate QR Code</button>
+      <div class="qr-card" style="max-width:190px;">
+        <img id="cQrOut" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=7972678203" style="width:145px; height:145px;">
+      </div>
+    </div>
   </div>
+  <!-- TAB 2: BILL PRO -->
+  <div id="t-bill" class="tab">
+    <div class="card">
+      <div class="c-head"><span class="c-title">🧾 Customer Bill Pro</span></div>
+      <input type="text" id="bCust" placeholder="Customer Name">
+      <input type="tel" id="bPhone" placeholder="Customer Mobile Number (Optional)">
+      <div class="g2">
+        <input type="text" id="bItem" placeholder="Repair / Part Name">
+        <input type="number" id="bCost" placeholder="Amount ₹">
+      </div>
+      <button class="btn" style="width:100%; margin-bottom:10px;" onclick="addBill()">+ Add Item</button>
+      <div id="bList"></div>
+      <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:900; padding:10px 0; border-top:1px solid var(--border); margin-top:8px;">
+        <span>Total Amount:</span>
+        <span style="color:var(--accent);">₹<span id="bTotal">0</span></span>
+      </div>
+      <div class="g2">
+        <button class="btn btn-green" onclick="waBill()">📲 Send WhatsApp</button>
+        <button class="btn btn-red" onclick="clearBill()">🗑️ Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: HISAB / KHATA -->
+  <div id="t-hisab" class="tab">
+    <div class="card">
+      <div class="c-head"><span class="c-title">💰 Daily Hisab / Khata</span></div>
+      <div class="g3" style="text-align:center; margin-bottom:12px;">
+        <div style="background:var(--card2); padding:8px; border-radius:10px;">
+          <div style="font-size:10px; color:var(--muted);">Kamai (+)</div>
+          <div style="font-size:15px; font-weight:800; color:var(--green);">₹<span id="hIn">0</span></div>
+        </div>
+        <div style="background:var(--card2); padding:8px; border-radius:10px;">
+          <div style="font-size:10px; color:var(--muted);">Kharcha (-)</div>
+          <div style="font-size:15px; font-weight:800; color:var(--red);">₹<span id="hOut">0</span></div>
+        </div>
+        <div style="background:var(--card2); padding:8px; border-radius:10px;">
+          <div style="font-size:10px; color:var(--muted);">Balance</div>
+          <div style="font-size:15px; font-weight:900; color:var(--accent);">₹<span id="hBal">0</span></div>
+        </div>
+      </div>
+      <input type="text" id="hNote" placeholder="Details (e.g. Display Profit / Parts Purchase)">
+      <div class="g2">
+        <input type="number" id="hAmt" placeholder="Amount ₹">
+        <select id="hType">
+          <option value="in">Kamai (+)</option>
+          <option value="out">Kharcha (-)</option>
+        </select>
+      </div>
+      <button class="btn" style="width:100%;" onclick="addHisab()">Save Entry</button>
+    </div>
+    <div class="card">
+      <div class="c-head"><span class="c-title">📜 Hisab History</span></div>
+      <div id="hList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: DIARY & TO-DO -->
+  <div id="t-diary" class="tab">
+    <div class="card">
+      <div class="c-head"><span class="c-title">📓 Diary & Parts Order List</span></div>
+      <input type="text" id="dTitle" placeholder="Title (e.g. Dharashiv Parts List / Shayari)">
+      <textarea id="dBody" rows="3" placeholder="Apna note yahan likhein..."></textarea>
+      <button class="btn" style="width:100%;" onclick="addNote()">Save Note</button>
+    </div>
+    <div id="dList"></div>
+  </div>
+
+  <!-- TAB 5: GK QUIZ -->
+  <div id="t-quiz" class="tab">
+    <div class="card">
+      <div class="c-head">
+        <span class="c-title">🧠 GK Quiz Practice</span>
+        <span class="badge">Score: <span id="qScore">0</span></span>
+      </div>
+      <p id="qQ" style="font-size:15px; font-weight:700; margin-bottom:12px;"></p>
+      <div id="qOpts"></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: GAME ZONE -->
+  <div id="t-game" class="tab">
+    <div class="card">
+      <div class="c-head">
+        <span class="c-title">🎮 Zero-Kata Game</span>
+        <button class="btn" style="padding:4px 10px; font-size:11px;" onclick="resetGame()">Reset</button>
+      </div>
+      <p id="gMsg" style="font-size:13px; color:var(--muted); margin-bottom:10px;">Aapki Baari (X)</p>
+      <div id="gBoard" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:240px; margin:auto;"></div>
+    </div>
+  </div>
+
 </div>
 
-<div id="s3" class="sec">
-  <div class="card">
-    <h2>🧾 Customer Bill</h2>
-    <input id="cn" placeholder="Customer Name">
-    <div class="g2">
-      <input id="bn" placeholder="Part / Repair">
-      <input id="bp" type="number" placeholder="Rate ₹">
-    </div>
-    <button class="btn" onclick="addB()">+ Item Jodein</button>
-    <div id="blist" style="margin:10px 0"></div>
-    <h3>Total: ₹<span id="btot">0</span></h3>
-    <button class="btn" style="background:#16a34a;color:#fff;margin-top:8px" onclick="waBill()">📲 WhatsApp Par Bhejein</button>
-  </div>
-</div>
-
-<div id="s4" class="sec">
-  <div class="card">
-    <h2>💰 Rozana Hisab</h2>
-    <h3>Balance: ₹<span id="bal">0</span></h3><br>
-    <input id="kn" placeholder="Details">
-    <div class="g2">
-      <input id="ka" type="number" placeholder="Amount ₹">
-      <select id="kt"><option value="1">Kamai (+)</option><option value="-1">Kharcha (-)</option></select>
-    </div>
-    <button class="btn" onclick="addK()">Save Hisab</button>
-    <div id="klist" style="margin-top:10px"></div>
-  </div>
-</div>
-
+<!-- 6-TAB BOTTOM NAVIGATION -->
 <div class="nav">
-  <button class="act" onclick="tab('s1',this)">QR & Shop</button>
-  <button onclick="tab('s2',this)">Rate List</button>
-  <button onclick="tab('s3',this)">Bill</button>
-  <button onclick="tab('s4',this)">Hisab</button>
+  <button class="active" onclick="goTab('shop', this)"><span>🏪</span>Rates/QR</button>
+  <button onclick="goTab('bill', this)"><span>🧾</span>Bill Pro</button>
+  <button onclick="goTab('hisab', this)"><span>💰</span>Hisab</button>
+  <button onclick="goTab('diary', this)"><span>📓</span>Diary</button>
+  <button onclick="goTab('quiz', this)"><span>🧠</span>Quiz</button>
+  <button onclick="goTab('game', this)"><span>🎮</span>Games</button>
+</div>
+
+<!-- THEME MODAL -->
+<div id="themeModal" class="modal">
+  <div class="m-box">
+    <div class="c-head"><span class="c-title">🎨 Select App Theme</span><button class="icon-btn" onclick="closeModal('themeModal')">✕</button></div>
+    <button class="btn btn-out" style="width:100%; margin-bottom:8px;" onclick="setTheme('')">👑 Royal Obsidian (Default)</button>
+    <button class="btn btn-out" style="width:100%; margin-bottom:8px;" onclick="setTheme('t-cyber')">⚡ Cyber Neon Blue</button>
+    <button class="btn btn-out" style="width:100%; margin-bottom:8px;" onclick="setTheme('t-emerald')">🌿 Emerald Forest</button>
+    <button class="btn btn-out" style="width:100%; margin-bottom:8px;" onclick="setTheme('t-crimson')">🔥 Sunset Crimson</button>
+    <button class="btn btn-out" style="width:100%;" onclick="setTheme('t-light')">☀️ Daylight Clean</button>
+  </div>
+</div>
+
+<!-- CALCULATOR MODAL -->
+<div id="calcModal" class="modal">
+  <div class="m-box">
+    <div class="c-head"><span class="c-title">🧮 Quick Calculator</span><button class="icon-btn" onclick="closeModal('calcModal')">✕</button></div>
+    <input type="text" id="cDisp" readonly value="0" style="text-align:right; font-size:22px; font-weight:900;">
+    <div class="c-grid">
+      <button onclick="cKey('C')" style="background:var(--red); color:#fff;">C</button>
+      <button onclick="cKey('/')">÷</button>
+      <button onclick="cKey('*')">×</button>
+      <button onclick="cKey('B')">⌫</button>
+      <button onclick="cKey('7')">7</button>
+      <button onclick="cKey('8')">8</button>
+      <button onclick="cKey('9')">9</button>
+      <button onclick="cKey('-')">-</button>
+      <button onclick="cKey('4')">4</button>
+      <button onclick="cKey('5')">5</button>
+      <button onclick="cKey('6')">6</button>
+      <button onclick="cKey('+')">+</button>
+      <button onclick="cKey('1')">1</button>
+      <button onclick="cKey('2')">2</button>
+      <button onclick="cKey('3')">3</button>
+      <button onclick="cKey('=')" style="background:var(--accent); color:var(--accent-txt);">=</button>
+      <button onclick="cKey('0')" style="grid-column:span 2;">0</button>
+      <button onclick="cKey('.')">.</button>
+    </div>
+  </div>
 </div>
 
 <script>
-function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
-function setQr(){let a=amt.value;let u="upi://pay?pa=matinnadaf1640@okicici&pn=Matin%20Nadaf&cu=INR"+(a>0?"&am="+a:"");qimg.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(u)}
-let rates=JSON.parse(localStorage.getItem('r1'))||[{n:"Combo Display / Folder",p:1200},{n:"Battery Change",p:650},{n:"Charging Socket",p:250},{n:"Speaker / Mic",p:200}];
-function showR(){rlist.innerHTML=rates.map((x,i)=>`<div class="row"><span>${x.n}</span><b>₹${x.p} <button onclick="rates.splice(${i},1);saveR()" style="color:red;background:none;border:none">✕</button></b></div>`).join('')}
-function addR(){if(rn.value&&rp.value){rates.push({n:rn.value,p:+rp.value});rn.value=rp.value="";saveR()}}
-function saveR(){localStorage.setItem('r1',JSON.stringify(rates));showR()}
-let bill=[];
-function addB(){if(bn.value&&bp.value){bill.push({n:bn.value,p:+bp.value});bn.value=bp.value="";showB()}}
-function showB(){let t=0;blist.innerHTML=bill.map(x=>{t+=x.p;return`<div class="row"><span>${x.n}</span><b>₹${x.p}</b></div>`}).join('');btot.innerText=t}
-function waBill(){let t=0,m=`*Matin Repairing Shop*\nMob: 7972678203\nCustomer: ${cn.value||'Customer'}\n\n`;bill.forEach(x=>{m+=`• ${x.n}: ₹${x.p}\n`;t+=x.p});m+=`\n*Total: ₹${t}*\nUPI: matinnadaf1640@okicici`;window.open("https://wa.me/?text="+encodeURIComponent(m))}
-let kh=JSON.parse(localStorage.getItem('k1'))||[];
-function addK(){if(kn.value&&ka.value){kh.unshift({n:kn.value,a:ka.value*kt.value});kn.value=ka.value="";localStorage.setItem('k1',JSON.stringify(kh));showK()}}
-function showK(){let b=0;klist.innerHTML=kh.map(x=>{b+=x.a;return`<div class="row"><span>${x.n}</span><b style="color:${x.a>0?'#10b981':'#ef4444'}">₹${x.a}</b></div>`}).join('');bal.innerText=b}
-showR();showK();
+  function goTab(id, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('t-' + id).classList.add('active');
+    el.classList.add('active');
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function setTheme(cls) { document.body.className = cls; localStorage.setItem('mr_theme', cls); closeModal('themeModal'); }
+  if (localStorage.getItem('mr_theme')) document.body.className = localStorage.getItem('mr_theme');
+
+  function updateUpiQr() {
+    const a = document.getElementById('upiAmt').value;
+    const u = "upi://pay?pa=matinnadaf1640@okicici&pn=Matin%20Nadaf&cu=INR" + (a > 0 ? "&am=" + a : "");
+    document.getElementById('upiQr').src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(u);
+  }
+  function makeCustomQr() {
+    const v = document.getElementById('cQrIn').value || "7972678203";
+    document.getElementById('cQrOut').src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(v);
+  }
+
+  let rates = JSON.parse(localStorage.getItem('mr_rates_v2')) || [
+    { n: "Combo Display / Folder Change", p: 1200 },
+    { n: "Original Battery Replacement", p: 650 },
+    { n: "Charging Jack / CC Board", p: 250 },
+    { n: "Speaker / Ringer / Mic Repair", p: 200 },
+    { n: "Software Flashing / Unlock", p: 300 },
+    { n: "Tempered Glass + Back Cover", p: 150 }
+  ];
+  function renderRates() {
+    const q = document.getElementById('rSearch').value.toLowerCase();
+    const box = document.getElementById('rList');
+    box.innerHTML = "";
+    rates.forEach((r, i) => {
+      if (!r.n.toLowerCase().includes(q)) return;
+      box.innerHTML += `<div class="row">
+        <div><div style="font-size:14px; font-weight:700;">${r.n}</div><div style="font-size:13px; color:var(--accent); font-weight:800;">₹${r.p}</div></div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="padding:5px 8px; font-size:11px;" onclick="quickBill('${r.n}', ${r.p})">+ Bill</button>
+          <button class="btn btn-red" style="padding:5px 8px; font-size:11px;" onclick="delRate(${i})">✕</button>
+        </div>
+      </div>`;
+    });
+  }
+  function addRate() {
+    const n = document.getElementById('rName').value.trim();
+    const p = Number(document.getElementById('rPrice').value);
+    if (!n || !p) return alert("Service aur Price dono likhein");
+    rates.push({ n, p });
+    localStorage.setItem('mr_rates_v2', JSON.stringify(rates));
+    document.getElementById('rName').value = "";
+    document.getElementById('rPrice').value = "";
+    renderRates();
+  }
+  function delRate(i) { rates.splice(i, 1); localStorage.setItem('mr_rates_v2', JSON.stringify(rates)); renderRates(); }
+  function shareRates() {
+    let t = "*Matin Repairing Shop - Rate List*\nOwner: Matin Rafik Nadaf\nMob: 7972678203\n\n";
+    rates.forEach(r => t += `• ${r.n}: ₹${r.p}\n`);
+    window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
+  }
+
+  let bill = [];
+  function quickBill(n, p) { bill.push({ n, p }); renderBill(); alert(n + " Bill mein jud gaya!"); }
+  function addBill() {
+    const n = document.getElementById('bItem').value.trim();
+    const p = Number(document.getElementById('bCost').value);
+    if (!n || !p) return;
+    bill.push({ n, p });
+    document.getElementById('bItem').value = "";
+    document.getElementById('bCost').value = "";
+    renderBill();
+  }
+  function renderBill() {
+    let tot = 0;
+    document.getElementById('bList').innerHTML = bill.map((b, i) => {
+      tot += b.p;
+      return `<div class="row"><span>${b.n}</span><span><b>₹${b.p}</b> <button onclick="bill.splice(${i},1);renderBill()" style="background:none;border:none;color:var(--red);margin-left:6px;">✕</button></span></div>`;
+    }).join('');
+    document.getElementById('bTotal').innerText = tot;
+  }
+  function clearBill() { bill = []; renderBill(); }
+  function waBill() {
+    if (!bill.length) return alert("Pehle bill mein item jodein");
+    const c = document.getElementById('bCust').value || "Customer";
+    const ph = document.getElementById('bPhone').value.replace(/\D/g, '');
+    let tot = 0, msg = `*MATIN REPAIRING SHOP*\nOwner: Matin Rafik Nadaf\nMob: 7972678203\n----------------\nCustomer: ${c}\nDate: ${new Date().toLocaleDateString()}\n----------------\n`;
+    bill.forEach(b => { msg += `• ${b.n}: ₹${b.p}\n`; tot += b.p; });
+    msg += `----------------\n*TOTAL: ₹${tot}*\nUPI Pay: matinnadaf1640@okicici\nThank You!`;
+    window.open(ph ? `https://wa.me/91${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  let hisab = JSON.parse(localStorage.getItem('mr_hisab_v2')) || [];
+  function addHisab() {
+    const n = document.getElementById('hNote').value.trim();
+    const a = Number(document.getElementById('hAmt').value);
+    const t = document.getElementById('hType').value;
+    if (!n || !a) return;
+    hisab.unshift({ n, a, t, d: new Date().toLocaleDateString() });
+    localStorage.setItem('mr_hisab_v2', JSON.stringify(hisab));
+    document.getElementById('hNote').value = "";
+    document.getElementById('hAmt').value = "";
+    renderHisab();
+  }
+  function renderHisab() {
+    let iSum = 0, oSum = 0;
+    document.getElementById('hList').innerHTML = hisab.map((h, i) => {
+      if (h.t === 'in') iSum += h.a; else oSum += h.a;
+      return `<div class="row"><div><b>${h.n}</b><br><small style="color:var(--muted)">${h.d}</small></div><div><b style="color:${h.t==='in'?'var(--green)':'var(--red)'}">${h.t==='in'?'+':'-'}₹${h.a}</b> <button onclick="hisab.splice(${i},1);localStorage.setItem('mr_hisab_v2',JSON.stringify(hisab));renderHisab()" style="background:none;border:none;color:var(--muted);margin-left:5px;">✕</button></div></div>`;
+    }).join('');
+    document.getElementById('hIn').innerText = iSum;
+    document.getElementById('hOut').innerText = oSum;
+    document.getElementById('hBal').innerText = iSum - oSum;
+  }
+
+  let diary = JSON.parse(localStorage.getItem('mr_diary_v2')) || [];
+  function addNote() {
+    const t = document.getElementById('dTitle').value.trim() || "Note";
+    const b = document.getElementById('dBody').value.trim();
+    if (!b) return;
+    diary.unshift({ t, b });
+    localStorage.setItem('mr_diary_v2', JSON.stringify(diary));
+    document.getElementById('dTitle').value = "";
+    document.getElementById('dBody').value = "";
+    renderDiary();
+  }
+  function renderDiary() {
+    document.getElementById('dList').innerHTML = diary.map((d, i) => `<div class="card"><div class="c-head"><span class="c-title">${d.t}</span><button onclick="diary.splice(${i},1);localStorage.setItem('mr_diary_v2',JSON.stringify(diary));renderDiary()" class="btn btn-red" style="padding:3px 8px;font-size:11px;">Delete</button></div><p style="font-size:13px;white-space:pre-wrap;">${d.b}</p></div>`).join('');
+  }
+
+  const quizData = [
+    { q: "Bharat ki rajdhani kya hai?", o: ["Mumbai", "New Delhi", "Pune", "Kolkata"], a: 1 },
+    { q: "Mobile battery kis prakar ki hoti hai?", o: ["Lithium-ion", "Lead Acid", "Nickel", "Zinc"], a: 0 },
+    { q: "1 GB mein kitne MB hote hain?", o: ["1000 MB", "512 MB", "1024 MB", "2048 MB"], a: 2 },
+    { q: "UPI ka full form kya hai?", o: ["Unified Payments Interface", "Universal Pay India", "United ID", "None"], a: 0 }
+  ];
+  let qi = 0, qsc = 0;
+  function loadQuiz() {
+    const c = quizData[qi % quizData.length];
+    document.getElementById('qQ').innerText = (qi + 1) + ". " + c.q;
+    document.getElementById('qOpts').innerHTML = c.o.map((opt, idx) => `<button class="btn btn-out" style="width:100%; margin-bottom:6px; justify-content:flex-start;" onclick="checkQ(${idx})">${opt}</button>`).join('');
+  }
+  function checkQ(idx) {
+    if (idx === quizData[qi % quizData.length].a) { qsc += 10; document.getElementById('qScore').innerText = qsc; alert("Sahi Jawab! +10"); }
+    else alert("Galat Jawab!");
+    qi++; loadQuiz();
+  }
+
+  let board = Array(9).fill(""), gOver = false;
+  function drawBoard() {
+    document.getElementById('gBoard').innerHTML = board.map((v, i) => `<button onclick="move(${i})" style="height:70px;font-size:26px;font-weight:900;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:${v==='X'?'var(--accent)':'#38bdf8'};">${v}</button>`).join('');
+  }
+  function move(i) {
+    if (board[i] || gOver) return;
+    board[i] = "X"; drawBoard();
+    if (win("X")) { document.getElementById('gMsg').innerText = "🎉 Aap Jeet Gaye!"; gOver = true; return; }
+    if (!board.includes("")) { document.getElementById('gMsg').innerText = "Match Draw!"; gOver = true; return; }
+    const emp = board.map((v, x) => v === "" ? x : null).filter(v => v !== null);
+    board[emp[Math.floor(Math.random() * emp.length)]] = "O"; drawBoard();
+    if (win("O")) { document.getElementById('gMsg').innerText = "Computer Jeet Gaya!"; gOver = true; }
+  }
+  function win(p) { return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(w => w.every(i => board[i] === p)); }
+  function resetGame() { board = Array(9).fill(""); gOver = false; document.getElementById('gMsg').innerText = "Aapki Baari (X)"; drawBoard(); }
+
+  let cStr = "";
+  function cKey(k) {
+    if (k === 'C') cStr = "";
+    else if (k === 'B') cStr = cStr.slice(0, -1);
+    else if (k === '=') { try { cStr = String(eval(cStr)); } catch { cStr = "Error"; } }
+    else cStr += k;
+    document.getElementById('cDisp').value = cStr || "0";
+  }
+
+  function downloadHtml() {
+    const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+  }
+
+  renderRates(); renderHisab(); renderDiary(); loadQuiz(); drawBoard();
 </script>
 </body>
 </html>
