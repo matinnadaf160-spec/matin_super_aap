@@ -1,587 +1,120 @@
-
 <!DOCTYPE html>
-<html lang="hi" data-theme="obsidian">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#09090b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Matin Repairing Shop — Super App | Matin Rafik Nadaf</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='900' font-size='200' fill='%2309090b' text-anchor='middle'%3EMN%3C/text%3E%3C/svg%3E">
-    <style>
-        /* =========================================================
-           1. THEME VARIABLES (5 LIVE SWITCHABLE THEMES)
-           ========================================================= */
-        :root, [data-theme="obsidian"] {
-            --bg-main: #09090b;
-            --bg-grad: radial-gradient(circle at top right, #2b1d07 0%, #0c0a09 50%, #050505 100%);
-            --header-bg: rgba(14, 12, 10, 0.94);
-            --card-bg: rgba(28, 25, 23, 0.88);
-            --card-solid: #1c1917;
-            --sub-bg: rgba(12, 10, 9, 0.72);
-            --border-col: rgba(245, 158, 11, 0.28);
-            --text-main: #fafaf9;
-            --text-muted: #a8a29e;
-            --accent-1: #f59e0b;
-            --accent-2: #d97706;
-            --accent-soft: rgba(245, 158, 11, 0.16);
-            --accent-text: #fcd34d;
-            --hero-grad: linear-gradient(135deg, #451a03 0%, #1c1917 52%, #78350f 100%);
-            --btn-text: #09090b;
-        }
-        [data-theme="cyber"] {
-            --bg-main: #020617;
-            --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 50%, #020617 100%);
-            --header-bg: rgba(2, 6, 23, 0.94);
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --card-solid: #1e293b;
-            --sub-bg: rgba(15, 23, 42, 0.78);
-            --border-col: rgba(99, 102, 241, 0.34);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-1: #6366f1;
-            --accent-2: #06b6d4;
-            --accent-soft: rgba(99, 102, 241, 0.20);
-            --accent-text: #67e8f9;
-            --hero-grad: linear-gradient(135deg, #312e81 0%, #0f172a 55%, #164e63 100%);
-            --btn-text: #ffffff;
-        }
-        [data-theme="emerald"] {
-            --bg-main: #011612;
-            --bg-grad: radial-gradient(circle at top right, #064e3b 0%, #022c22 50%, #011612 100%);
-            --header-bg: rgba(2, 34, 26, 0.94);
-            --card-bg: rgba(6, 78, 59, 0.65);
-            --card-solid: #064e3b;
-            --sub-bg: rgba(2, 44, 34, 0.80);
-            --border-col: rgba(16, 185, 129, 0.34);
-            --text-main: #ecfdf5;
-            --text-muted: #6ee7b7;
-            --accent-1: #10b981;
-            --accent-2: #059669;
-            --accent-soft: rgba(16, 185, 129, 0.20);
-            --accent-text: #6ee7b7;
-            --hero-grad: linear-gradient(135deg, #065f46 0%, #022c22 55%, #115e59 100%);
-            --btn-text: #022c22;
-        }
-        [data-theme="crimson"] {
-            --bg-main: #0c0206;
-            --bg-grad: radial-gradient(circle at top right, #4c0519 0%, #1f0710 50%, #0c0206 100%);
-            --header-bg: rgba(24, 5, 12, 0.94);
-            --card-bg: rgba(63, 14, 29, 0.72);
-            --card-solid: #3f0e1d;
-            --sub-bg: rgba(31, 7, 16, 0.82);
-            --border-col: rgba(244, 63, 94, 0.34);
-            --text-main: #fff1f2;
-            --text-muted: #fda4af;
-            --accent-1: #f43f5e;
-            --accent-2: #ea580c;
-            --accent-soft: rgba(244, 63, 94, 0.20);
-            --accent-text: #fda4af;
-            --hero-grad: linear-gradient(135deg, #881337 0%, #1f0710 55%, #7c2d12 100%);
-            --btn-text: #ffffff;
-        }
-        [data-theme="daylight"] {
-            --bg-main: #f1f5f9;
-            --bg-grad: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%);
-            --header-bg: rgba(255, 255, 255, 0.96);
-            --card-bg: #ffffff;
-            --card-solid: #ffffff;
-            --sub-bg: #f1f5f9;
-            --border-col: rgba(37, 99, 235, 0.22);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-1: #2563eb;
-            --accent-2: #1d4ed8;
-            --accent-soft: rgba(37, 99, 235, 0.12);
-            --accent-text: #1d4ed8;
-            --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #0f172a 100%);
-            --btn-text: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matin Repairing Shop</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0f172a;color:#f8fafc;padding:12px 12px 75px}
+.top{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px;border:1px solid #334155}
+.top h1{font-size:18px;color:#f59e0b}
+.top p{font-size:12px;color:#94a3b8;margin-top:3px}
+.card{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px;border:1px solid #334155}
+.card h2{font-size:15px;color:#f59e0b;margin-bottom:10px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:8px;font-size:14px}
+.btn{background:#f59e0b;color:#000;border:none;padding:10px 14px;border-radius:8px;font-weight:700;width:100%;cursor:pointer;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr{background:#fff;padding:12px;border-radius:12px;text-align:center;color:#000;max-width:220px;margin:10px auto}
+.qr img{width:170px;height:170px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #334155;font-size:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #334155}
+.nav button{background:none;border:none;color:#94a3b8;padding:10px 4px;font-size:12px;font-weight:700}
+.nav button.act{color:#f59e0b}
+.sec{display:none}.sec.act{display:block}
+</style>
+</head>
+<body>
 
-        /* =========================================================
-           2. RESET & CORE LAYOUT (100% SELF-CONTAINED CSS)
-           ========================================================= */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-main);
-            background-image: var(--bg-grad);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            padding-bottom: 88px;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-        button, input, select, textarea {
-            font-family: inherit;
-            color: inherit;
-        }
-        button {
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        .hidden { display: none !important; }
+<div class="top">
+  <h1>🔧 Matin Repairing Shop</h1>
+  <p>Matin Rafik Nadaf • Mob: 7972678203</p>
+</div>
 
-        /* =========================================================
-           3. STICKY HEADER & THEME BAR
-           ========================================================= */
-        .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: var(--header-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-col);
-        }
-        .header-inner {
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .brand-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-align: left;
-            min-width: 0;
-            flex: 1;
-        }
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 900;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-        .brand-text { min-width: 0; }
-        .brand-title-row {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .brand-title {
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .badge-pro {
-            font-size: 9px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 6px;
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            border: 1px solid var(--border-col);
-            flex-shrink: 0;
-        }
-        .brand-sub {
-            font-size: 10.5px;
-            font-weight: 600;
-            color: var(--accent-text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .header-tools {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-        .btn-dl {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-size: 11px;
-            font-weight: 800;
-            padding: 7px 10px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-        }
-        .btn-tool {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-        .theme-bar {
-            border-top: 1px solid var(--border-col);
-            padding: 8px 12px;
-        }
-        .theme-bar-inner {
-            max-width: 540px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .theme-bar-inner::-webkit-scrollbar { display: none; }
-        .tpill {
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-            border: 1px solid var(--border-col);
-            background: var(--sub-bg);
-            color: var(--text-main);
-            flex-shrink: 0;
-        }
-        .tpill.active-theme {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-        }
+<div id="s1" class="sec act">
+  <div class="card">
+    <h2>💳 Scan & Pay (UPI QR)</h2>
+    <div class="g2" style="margin-bottom:8px">
+      <a href="tel:7972678203" class="btn" style="background:#2563eb;color:#fff;text-align:center;text-decoration:none">📞 Call</a>
+      <a href="https://wa.me/917972678203" class="btn" style="background:#16a34a;color:#fff;text-align:center;text-decoration:none">💬 WhatsApp</a>
+    </div>
+    <div class="qr">
+      <img id="qimg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3Dmatinnadaf1640%40okicici%26pn%3DMatin%2520Nadaf%26cu%3DINR">
+      <b>Matin Nadaf</b><br><small>matinnadaf1640@okicici</small>
+    </div>
+    <input type="number" id="amt" placeholder="Amount ₹ likhein (Optional)" oninput="setQr()">
+  </div>
+  <div class="card">
+    <h2>📊 Custom Barcode / QR</h2>
+    <input id="ctxt" value="7972678203" placeholder="Number ya Text likhein">
+    <button class="btn" onclick="document.getElementById('cimg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(ctxt.value)">QR Banayein</button>
+    <div class="qr" style="max-width:180px"><img id="cimg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=7972678203" style="width:140px;height:140px"></div>
+  </div>
+</div>
 
-        /* =========================================================
-           4. CONTAINERS, CARDS, INPUTS & BUTTONS
-           ========================================================= */
-        .main-wrap {
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 14px 12px;
-        }
-        .tab-panel { display: none; }
-        .tab-panel.active {
-            display: block;
-            animation: fadeUp 0.22s ease-out;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .stack-14 > * + * { margin-top: 14px; }
-        .stack-10 > * + * { margin-top: 10px; }
-        .stack-8 > * + * { margin-top: 8px; }
+<div id="s2" class="sec">
+  <div class="card">
+    <h2>📋 Mobile Repairing Rate List</h2>
+    <div id="rlist"></div>
+    <div style="margin-top:10px" class="g2">
+      <input id="rn" placeholder="Service Name">
+      <input id="rp" type="number" placeholder="Rate ₹">
+    </div>
+    <button class="btn" onclick="addR()">+ Rate Jodein</button>
+  </div>
+</div>
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 20px;
-            padding: 15px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-        }
-        .sub-box {
-            background: var(--sub-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 14px;
-            padding: 11px;
-        }
-        .hero-card {
-            background: var(--hero-grad);
-            color: #ffffff;
-            border-radius: 22px;
-            padding: 16px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-            border: 1px solid rgba(255,255,255,0.14);
-        }
+<div id="s3" class="sec">
+  <div class="card">
+    <h2>🧾 Customer Bill</h2>
+    <input id="cn" placeholder="Customer Name">
+    <div class="g2">
+      <input id="bn" placeholder="Part / Repair">
+      <input id="bp" type="number" placeholder="Rate ₹">
+    </div>
+    <button class="btn" onclick="addB()">+ Item Jodein</button>
+    <div id="blist" style="margin:10px 0"></div>
+    <h3>Total: ₹<span id="btot">0</span></h3>
+    <button class="btn" style="background:#16a34a;color:#fff;margin-top:8px" onclick="waBill()">📲 WhatsApp Par Bhejein</button>
+  </div>
+</div>
 
-        .inp {
-            width: 100%;
-            background: var(--sub-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12.5px;
-            color: var(--text-main);
-            outline: none;
-        }
-        .inp:focus {
-            border-color: var(--accent-1);
-            box-shadow: 0 0 0 2px var(--accent-soft);
-        }
-        .lbl {
-            display: block;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
+<div id="s4" class="sec">
+  <div class="card">
+    <h2>💰 Rozana Hisab</h2>
+    <h3>Balance: ₹<span id="bal">0</span></h3><br>
+    <input id="kn" placeholder="Details">
+    <div class="g2">
+      <input id="ka" type="number" placeholder="Amount ₹">
+      <select id="kt"><option value="1">Kamai (+)</option><option value="-1">Kharcha (-)</option></select>
+    </div>
+    <button class="btn" onclick="addK()">Save Hisab</button>
+    <div id="klist" style="margin-top:10px"></div>
+  </div>
+</div>
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-            font-size: 12.5px;
-            padding: 11px 14px;
-            border-radius: 13px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-        }
-        .btn-primary:active, .btn-soft:active, .btn-green:active, .btn-red:active {
-            transform: scale(0.97);
-        }
-        .btn-soft {
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            border: 1px solid var(--border-col);
-            font-weight: 700;
-            font-size: 12px;
-            padding: 9px 12px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-        .btn-green {
-            background: #059669;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-        .btn-red {
-            background: rgba(225, 29, 72, 0.16);
-            color: #fb7185;
-            border: 1px solid rgba(225, 29, 72, 0.32);
-            font-weight: 700;
-            font-size: 11.5px;
-            padding: 7px 10px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .w-full { width: 100%; }
+<div class="nav">
+  <button class="act" onclick="tab('s1',this)">QR & Shop</button>
+  <button onclick="tab('s2',this)">Rate List</button>
+  <button onclick="tab('s3',this)">Bill</button>
+  <button onclick="tab('s4',this)">Hisab</button>
+</div>
 
-        /* Grid & Flex Helpers */
-        .row-between {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .row-gap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
-
-        /* Sub-tabs */
-        .sub-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 16px;
-            padding: 5px;
-        }
-        .sub-tab-btn {
-            padding: 9px 8px;
-            border-radius: 11px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-align: center;
-        }
-        .sub-tab-btn.active {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            font-weight: 800;
-        }
-
-        /* Text Utilities */
-        .t-xs { font-size: 11.5px; }
-        .t-sm { font-size: 13px; }
-        .t-md { font-size: 15px; }
-        .t-lg { font-size: 18px; }
-        .t-xl { font-size: 24px; }
-        .fw-bold { font-weight: 700; }
-        .fw-black { font-weight: 800; }
-        .t-muted { color: var(--text-muted); }
-        .t-accent { color: var(--accent-text); }
-        .t-emerald { color: #34d399; }
-        .t-rose { color: #fb7185; }
-        .t-center { text-align: center; }
-
-        /* =========================================================
-           5. MODALS & TOAST (PROPERLY HIDDEN UNTIL OPENED)
-           ========================================================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(5px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .modal-backdrop.open {
-            display: flex;
-        }
-        .modal-card {
-            background: var(--card-solid);
-            border: 1px solid var(--border-col);
-            color: var(--text-main);
-            border-radius: 24px;
-            width: 100%;
-            max-width: 360px;
-            padding: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.65);
-        }
-        .toast-box {
-            position: fixed;
-            top: 64px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-16px);
-            z-index: 70;
-            width: 90%;
-            max-width: 390px;
-            background: var(--card-solid);
-            border: 1px solid var(--accent-1);
-            color: var(--text-main);
-            padding: 11px 14px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s, transform 0.25s;
-        }
-        .toast-box.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* =========================================================
-           6. QR & BARCODE STYLING
-           ========================================================= */
-        .qr-frame {
-            background: #ffffff;
-            padding: 14px;
-            border-radius: 20px;
-            display: inline-block;
-            border: 3px solid var(--accent-1);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-        .qr-frame canvas {
-            display: block;
-            margin: 0 auto;
-        }
-
-        /* =========================================================
-           7. GAMES STYLING (TIC-TAC-TOE & MEMORY MATCH)
-           ========================================================= */
-        .ttt-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            max-width: 270px;
-            margin: 0 auto;
-            padding: 10px;
-            background: var(--sub-bg);
-            border-radius: 20px;
-            border: 1px solid var(--border-col);
-        }
-        .ttt-cell {
-            aspect-ratio: 1 / 1;
-            background: var(--card-bg);
-            border: 1px solid var(--border-col);
-            border-radius: 14px;
-            font-size: 32px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ttt-cell.win-cell {
-            border-color: #34d399;
-            background: rgba(16, 185, 129, 0.22);
-        }
-        .mem-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            max-width: 290px;
-            margin: 0 auto;
-        }
-        .mem-tile {
-            aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            font-size: 22px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            color: var(--btn-text);
-            border: 1px solid var(--border-col);
-        }
-        .mem-tile.open {
-            background: var(--sub-bg);
-            color: var(--text-main);
-            border: 2px solid var(--accent-1);
-        }
-
-        /* =========================================================
-           8. FIXED BOTTOM NAVIGATION BAR (6 TABS)
-           ========================================================= */
-        .bottom-nav {
-     
+<script>
+function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
+function setQr(){let a=amt.value;let u="upi://pay?pa=matinnadaf1640@okicici&pn=Matin%20Nadaf&cu=INR"+(a>0?"&am="+a:"");qimg.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(u)}
+let rates=JSON.parse(localStorage.getItem('r1'))||[{n:"Combo Display / Folder",p:1200},{n:"Battery Change",p:650},{n:"Charging Socket",p:250},{n:"Speaker / Mic",p:200}];
+function showR(){rlist.innerHTML=rates.map((x,i)=>`<div class="row"><span>${x.n}</span><b>₹${x.p} <button onclick="rates.splice(${i},1);saveR()" style="color:red;background:none;border:none">✕</button></b></div>`).join('')}
+function addR(){if(rn.value&&rp.value){rates.push({n:rn.value,p:+rp.value});rn.value=rp.value="";saveR()}}
+function saveR(){localStorage.setItem('r1',JSON.stringify(rates));showR()}
+let bill=[];
+function addB(){if(bn.value&&bp.value){bill.push({n:bn.value,p:+bp.value});bn.value=bp.value="";showB()}}
+function showB(){let t=0;blist.innerHTML=bill.map(x=>{t+=x.p;return`<div class="row"><span>${x.n}</span><b>₹${x.p}</b></div>`}).join('');btot.innerText=t}
+function waBill(){let t=0,m=`*Matin Repairing Shop*\nMob: 7972678203\nCustomer: ${cn.value||'Customer'}\n\n`;bill.forEach(x=>{m+=`• ${x.n}: ₹${x.p}\n`;t+=x.p});m+=`\n*Total: ₹${t}*\nUPI: matinnadaf1640@okicici`;window.open("https://wa.me/?text="+encodeURIComponent(m))}
+let kh=JSON.parse(localStorage.getItem('k1'))||[];
+function addK(){if(kn.value&&ka.value){kh.unshift({n:kn.value,a:ka.value*kt.value});kn.value=ka.value="";localStorage.setItem('k1',JSON.stringify(kh));showK()}}
+function showK(){let b=0;klist.innerHTML=kh.map(x=>{b+=x.a;return`<div class="row"><span>${x.n}</span><b style="color:${x.a>0?'#10b981':'#ef4444'}">₹${x.a}</b></div>`}).join('');bal.innerText=b}
+showR();showK();
+</script>
+</body>
+</html>
